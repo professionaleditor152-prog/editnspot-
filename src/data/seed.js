@@ -18,7 +18,7 @@ export const SEED_SETTINGS = {
   phone: '+919363931694',
   whatsappText: 'Hi Naveen, I saw your portfolio and want a quote.',
   email: 'professionaleditor152@gmail.com',
-  instagram1Url: 'https://www.instagram.com/naveen_pedia?jplx=cGlsNjBuYXJ2bnBv',
+  instagram1Url: 'https://www.instagram.com/naveen_pedia?gwpx=cGlsNjBuYXJ2bnBv',
   instagram1Label: '@naveen_pedia',
   instagram2Url: 'https://www.instagram.com/_naveen_.efx_/',
   instagram2Label: '@_naveen_.efx_',
@@ -186,6 +186,7 @@ export const HOME_CLINIC_LOGOS = [
   { id: 'cl-33', name: 'OneStep Photography', logoUrl: '/brands/brand-onestep.png' },
   { id: 'cl-34', name: 'Santhosh Decorations', logoUrl: '/brands/brand-santhosh-decorations.png' },
   { id: 'cl-35', name: 'SR Home Cleaning Service', logoUrl: '/brands/brand-sr-home.png' },
+  { id: 'cl-36', name: 'Madrasapattinam Bakery', logoUrl: '/brands/brand-madrasapattinam-bakery.png' },
 ];
 
 export const CINEMA_ACTOR_LOGOS = [
@@ -591,6 +592,17 @@ export const SEED_CLIENTS = [
     deliverable: 'Service promo & before/after reels',
     sampleVideoUrls: [],
     order: 35,
+  },
+  {
+    id: 'cli-37',
+    name: 'Madrasapattinam Bakery',
+    logoUrl: '/brands/brand-madrasapattinam-bakery.png',
+    industry: 'Food & Restaurant',
+    country: 'Singapore',
+    flag: '🇸🇬',
+    deliverable: 'Industrial export client testimonial & brand reels',
+    sampleVideoUrls: ['/videos/testimonial-madrasapattinam-bakery.mp4'],
+    order: 36,
   },
 ];
 

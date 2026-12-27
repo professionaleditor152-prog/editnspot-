@@ -5,6 +5,19 @@ import Reveal from './Reveal';
 import { CINEMA_ACTOR_LOGOS } from '../data/seed';
 import { placeholderThumb, thumbOf } from '../lib/youtube';
 
+const TESTIMONIAL_LOGO_MAP = [
+  { match: /madrasapattinam/i, logoUrl: '/brands/brand-madrasapattinam-bakery.png' },
+  { match: /janani/i, logoUrl: '/actors/actor-4.webp' },
+  { match: /sr home/i, logoUrl: '/brands/brand-sr-home.png' },
+  { match: /fasa/i, logoUrl: '/brands/brand-fasa.png' },
+];
+
+function resolveTestimonialLogo(t) {
+  if (t?.logo_url) return t.logo_url;
+  const hay = `${t?.client_name || ''} ${t?.brand || ''}`;
+  return TESTIMONIAL_LOGO_MAP.find((entry) => entry.match.test(hay))?.logoUrl || '';
+}
+
 export function useTestimonialRingData(testimonials = [], videos = [], onOpenModal) {
   const videoMap = useMemo(() => new Map(videos.map((v) => [v.id, v])), [videos]);
 
@@ -23,6 +36,7 @@ export function useTestimonialRingData(testimonials = [], videos = [], onOpenMod
           thumbOf(t.video_url) ||
           placeholderThumb(t.client_name || 'Client', 'square');
         const url = vid?.local_url || vid?.external_url || t.video_url || '';
+        const logoUrl = resolveTestimonialLogo(t);
         expanded.push({
           id: `${t.id || idx}-${r}`,
           testimonialIndex: idx,
@@ -30,6 +44,7 @@ export function useTestimonialRingData(testimonials = [], videos = [], onOpenMod
           alt: t.client_name || 'Client testimonial',
           title: t.client_name || 'Client',
           subtitle: t.brand || t.client_role || 'Testimonial',
+          logoUrl,
           videoId: t.video_id || null,
           video: vid || null,
           url,

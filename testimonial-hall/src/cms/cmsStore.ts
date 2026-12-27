@@ -132,20 +132,31 @@ function readLocalStorageSnapshot(): CmsSnapshot | null {
 function mergeWithDefaults(partial: Partial<CmsSnapshot>): CmsSnapshot {
   const base = createInitialSnapshot();
   const baseVideoMap = new Map(base.videos.map((v) => [v.id, v]));
+  const seenVideoIds = new Set<string>();
   const mergedVideos = Array.isArray(partial.videos)
-    ? partial.videos.map((v) => {
-        const b = baseVideoMap.get(v.id);
-        if (
-          b &&
-          b.wistia_hashed_id &&
-          !b.wistia_hashed_id.startsWith('local_') &&
-          (!v.wistia_hashed_id || v.wistia_hashed_id.startsWith('local_') || v.wistia_hashed_id.startsWith('demo_'))
-        ) {
-          return { ...v, wistia_hashed_id: b.wistia_hashed_id, thumbnail_url: v.thumbnail_url || b.thumbnail_url };
-        }
-        return v;
-      })
+    ? [
+        ...partial.videos.map((v) => {
+          seenVideoIds.add(v.id);
+          const b = baseVideoMap.get(v.id);
+          if (
+            b &&
+            b.wistia_hashed_id &&
+            !b.wistia_hashed_id.startsWith('local_') &&
+            (!v.wistia_hashed_id || v.wistia_hashed_id.startsWith('local_') || v.wistia_hashed_id.startsWith('demo_'))
+          ) {
+            return { ...v, wistia_hashed_id: b.wistia_hashed_id, thumbnail_url: v.thumbnail_url || b.thumbnail_url };
+          }
+          return v;
+        }),
+        ...base.videos.filter((bv) => !seenVideoIds.has(bv.id)),
+      ]
     : base.videos;
+  const mergedTestimonials = Array.isArray(partial.testimonials)
+    ? [
+        ...partial.testimonials,
+        ...base.testimonials.filter((bt) => !partial.testimonials!.some((pt) => pt.id === bt.id)),
+      ]
+    : base.testimonials;
   const mergedStats = Array.isArray(partial.stats)
     ? partial.stats.map((s) =>
         s.id === 'num-6' && /commercial projects/i.test(String(s.label || ''))
@@ -164,6 +175,7 @@ function mergeWithDefaults(partial: Partial<CmsSnapshot>): CmsSnapshot {
     ...base,
     ...partial,
     videos: mergedVideos,
+    testimonials: mergedTestimonials,
     stats: mergedStats,
     site_settings: {
       ...base.site_settings,

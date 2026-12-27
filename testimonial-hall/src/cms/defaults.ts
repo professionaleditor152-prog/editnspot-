@@ -288,8 +288,8 @@ export function createInitialSnapshot(): CmsSnapshot {
       {
         id: 'soc-ig1',
         platform: 'Instagram',
-        label: '@naveen_pedia',
-        url: 'https://www.instagram.com/naveen_pedia?jplx=cGlsNjBuYXJ2bnBv',
+        label: 'Founder of Naveen Pedia (@naveen_pedia)',
+        url: 'https://www.instagram.com/naveen_pedia?gwpx=cGlsNjBuYXJ2bnBv',
         icon_type: 'instagram',
         published: true,
         sort_order: 0,

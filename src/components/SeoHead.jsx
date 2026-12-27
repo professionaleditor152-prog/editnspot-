@@ -81,7 +81,7 @@ export default function SeoHead({
         name: 'Naveen',
         jobTitle: 'Founder, Video Editor & Web Developer',
         sameAs: [
-          'https://www.instagram.com/naveen_pedia?jplx=cGlsNjBuYXJ2bnBv',
+          'https://www.instagram.com/naveen_pedia?gwpx=cGlsNjBuYXJ2bnBv',
           'https://www.instagram.com/_naveen_.efx_/',
           'https://www.linkedin.com/in/naveen-kumar-68206531b',
         ],
@@ -102,7 +102,7 @@ export default function SeoHead({
         'Basic SEO',
       ],
       sameAs: [
-        'https://www.instagram.com/naveen_pedia?jplx=cGlsNjBuYXJ2bnBv',
+        'https://www.instagram.com/naveen_pedia?gwpx=cGlsNjBuYXJ2bnBv',
         'https://www.instagram.com/_naveen_.efx_/',
         'https://www.linkedin.com/in/naveen-kumar-68206531b',
       ],

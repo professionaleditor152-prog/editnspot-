@@ -553,16 +553,16 @@
 .ve-client-avatar {
   width: 44px;
   height: 44px;
-  border-radius: 12px;
+  border-radius: 50%;
   flex-shrink: 0;
   object-fit: cover;
-  border: 1px solid rgba(201, 162, 39, 0.35);
+  border: 1.5px solid rgba(201, 162, 39, 0.45);
 }
 
 .ve-client-initial {
   width: 44px;
   height: 44px;
-  border-radius: 12px;
+  border-radius: 50%;
   flex-shrink: 0;
   display: grid;
   place-items: center;
@@ -616,7 +616,7 @@
   .ve-client-initial {
     width: 38px;
     height: 38px;
-    border-radius: 10px;
+    border-radius: 50%;
     font-size: 13.5px;
   }
 

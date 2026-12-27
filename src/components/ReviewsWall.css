@@ -434,17 +434,26 @@
   width: 34px;
   height: 34px;
   border-radius: 50%;
+  overflow: hidden;
   flex-shrink: 0;
   display: grid;
   place-items: center;
   font-size: 12px;
   font-weight: 700;
   color: #ffffff;
+  border: 1px solid rgba(201, 162, 39, 0.4);
   background: radial-gradient(
     circle at 30% 25%,
     oklch(0.74 0.16 var(--h, 260)),
     oklch(0.48 0.18 calc(var(--h, 260) + 28))
   );
+}
+
+.sw__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .sw__meta {

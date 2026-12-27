@@ -1051,10 +1051,23 @@ const CircularCarousel = ({
       </div>
       {captions && current && (
         <div className="circular-carousel__caption" aria-hidden="true">
-          <span key={active} className="circular-carousel__title">
-            {current.title || current.alt}
-            {current.subtitle && <span className="circular-carousel__subtitle">{current.subtitle}</span>}
-          </span>
+          <div className="circular-carousel__identity">
+            {current.logoUrl && (
+              <img
+                src={current.logoUrl}
+                alt=""
+                width={34}
+                height={34}
+                loading="lazy"
+                decoding="async"
+                className="circular-carousel__logo"
+              />
+            )}
+            <span key={active} className="circular-carousel__title">
+              {current.title || current.alt}
+              {current.subtitle && <span className="circular-carousel__subtitle">{current.subtitle}</span>}
+            </span>
+          </div>
           <span className="circular-carousel__count">
             <Digits value={active + 1} />
             <span className="circular-carousel__slash">/</span>

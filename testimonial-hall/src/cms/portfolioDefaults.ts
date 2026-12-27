@@ -595,6 +595,21 @@ const TESTIMONIAL_SPECS = [
     featured: false,
     sort_order: 2,
   },
+  {
+    id: 'test-madrasapattinam',
+    videoId: 'vid-test-madrasapattinam',
+    client_name: 'Madrasapattinam Bakery',
+    client_role: 'Industrial Export Client · Singapore',
+    brand: 'Madrasapattinam Bakery (Singapore)',
+    quote:
+      'From the beginning Naveen was very responsive, easy to communicate with, understood our goals, and delivered engaging high-quality edits on time.',
+    rel: '/videos/testimonial-madrasapattinam-bakery.mp4',
+    thumb: '/thumbs/testimonial-madrasapattinam-bakery.webp',
+    duration: 33,
+    year: 2026,
+    featured: true,
+    sort_order: 3,
+  },
 ];
 
 export function buildPortfolioSeed(now: string): {
@@ -636,7 +651,11 @@ export function buildPortfolioSeed(now: string): {
       player_config: { aspectRatio: '9:16' as const },
       published: true,
       created_at: now,
-      local_url: WISTIA_HASHED_IDS[t.videoId] ? '' : mediaUrl(t.rel),
+      local_url: WISTIA_HASHED_IDS[t.videoId]
+        ? ''
+        : t.rel.startsWith('/')
+          ? t.rel
+          : mediaUrl(t.rel),
     })),
   ];
 
@@ -664,7 +683,11 @@ export function buildPortfolioSeed(now: string): {
     quote: t.quote,
     video_id: t.videoId,
     video_type: 'upload',
-    video_url: WISTIA_HASHED_IDS[t.videoId] ? `https://fast.wistia.net/embed/iframe/${WISTIA_HASHED_IDS[t.videoId]}` : mediaUrl(t.rel),
+    video_url: WISTIA_HASHED_IDS[t.videoId]
+      ? `https://fast.wistia.net/embed/iframe/${WISTIA_HASHED_IDS[t.videoId]}`
+      : t.rel.startsWith('/')
+        ? t.rel
+        : mediaUrl(t.rel),
     thumbnail_url: t.thumb,
     year: t.year,
     rating: 5,

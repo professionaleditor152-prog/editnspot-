@@ -231,6 +231,15 @@ export const SEED_DIRECTORY_CLIENTS: ClientEntry[] = [
     note: 'Product Launch · Promo Reels',
   },
   {
+    id: 'dir-madrasapattinam-2026',
+    name: 'Madrasapattinam Bakery',
+    category: 'promotions',
+    year: 2026,
+    logoUrl: '/brands/brand-madrasapattinam-bakery.png',
+    videos: 6,
+    note: 'Singapore · Export Testimonial',
+  },
+  {
     id: 'dir-abirami-2026',
     name: 'Abirami Tex (Sample)',
     category: 'promotions',

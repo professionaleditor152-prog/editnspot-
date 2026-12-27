@@ -76,6 +76,21 @@ export default function Hero({ settings, clients = [] }) {
 
         <p className="ve-hero-eyebrow ve-hero-fade">NAVEEN</p>
 
+        <a
+          href="https://www.instagram.com/naveen_pedia?gwpx=cGlsNjBuYXJ2bnBv"
+          target="_blank"
+          rel="me noopener noreferrer"
+          className="ve-hero-founder-link ve-hero-fade"
+        >
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" strokeWidth="2" />
+            <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="2" />
+            <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" />
+          </svg>
+          <span>Founder of Naveen Pedia</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+
         <h1 className="ve-hero-h1 ve-hero-fade ve-hero-fade--2">
           India&apos;s Most Promising
           <br />

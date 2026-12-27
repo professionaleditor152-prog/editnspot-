@@ -273,6 +273,26 @@ function getInitials(name = 'CL') {
     .join('') || 'CL';
 }
 
+const REVIEW_LOGO_MAP = [
+  { match: /madrasapattinam/i, logoUrl: '/brands/brand-madrasapattinam-bakery.png' },
+  { match: /sabari/i, logoUrl: '/brands/clinic-4.png' },
+  { match: /surya/i, logoUrl: '/brands/clinic-1-suriya.png' },
+  { match: /pluro/i, logoUrl: '/brands/clinic-5.png' },
+  { match: /fasa/i, logoUrl: '/brands/brand-fasa.png' },
+  { match: /chord/i, logoUrl: '/brands/brand-chord.png' },
+  { match: /physio/i, logoUrl: '/brands/clinic-2-physio.png' },
+  { match: /erode/i, logoUrl: '/brands/brand-erode-photography.png' },
+  { match: /milan/i, logoUrl: '/brands/brand-milan-pink.png' },
+  { match: /janani/i, logoUrl: '/actors/actor-4.webp' },
+  { match: /sr home/i, logoUrl: '/brands/brand-sr-home.png' },
+];
+
+function resolveReviewLogo(name, explicitUrl) {
+  if (explicitUrl) return explicitUrl;
+  const hit = REVIEW_LOGO_MAP.find((entry) => entry.match.test(String(name || '')));
+  return hit ? hit.logoUrl : '';
+}
+
 const DEFAULT_REVIEWS = [
   {
     id: 'g-1',
@@ -375,7 +395,10 @@ export default function ReviewsWall({
   const rootRef = useRef(null);
 
   const reviewCards = useMemo(() => {
-    const merged = [...DEFAULT_REVIEWS];
+    const merged = DEFAULT_REVIEWS.map((m) => ({
+      ...m,
+      logoUrl: resolveReviewLogo(m.name, m.logoUrl),
+    }));
     testimonials.forEach((t, idx) => {
       const name = t.client_name || t.clientName;
       if (!name) return;
@@ -383,6 +406,7 @@ export default function ReviewsWall({
       if (existing) {
         if (t.quote) existing.quote = t.quote;
         if (t.rating) existing.rating = t.rating;
+        if (!existing.logoUrl) existing.logoUrl = resolveReviewLogo(name, t.logo_url);
       } else {
         merged.push({
           id: t.id || `cms-${idx}`,
@@ -392,6 +416,7 @@ export default function ReviewsWall({
           rating: t.rating || 5,
           quote: t.quote || 'Fast turnaround, crisp pacing, and high client retention.',
           badge: 'Verified client',
+          logoUrl: resolveReviewLogo(name, t.logo_url),
         });
       }
     });
@@ -520,7 +545,11 @@ export default function ReviewsWall({
                       style={{ '--h': item.hue }}
                       aria-hidden="true"
                     >
-                      {getInitials(item.name)}
+                      {item.logoUrl ? (
+                        <img src={item.logoUrl} alt="" loading="lazy" decoding="async" />
+                      ) : (
+                        getInitials(item.name)
+                      )}
                     </span>
                     <div className="sw__meta">
                       <strong>{item.name}</strong>
