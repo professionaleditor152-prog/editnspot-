@@ -1,0 +1,124 @@
+.ve-footer {
+  border-top: 1px solid rgba(201, 162, 39, 0.16);
+  background: linear-gradient(180deg, rgba(14, 13, 16, 0.96), #070708);
+  padding: 56px 20px 150px;
+}
+
+.ve-footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(3, 1fr);
+  gap: 32px;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.ve-footer-brand p {
+  margin: 14px 0 0;
+  color: rgba(245, 241, 230, 0.68);
+  font-size: 13.5px;
+  line-height: 1.6;
+  max-width: 310px;
+}
+
+.ve-footer-heading {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-hi, #e8c547);
+}
+
+.ve-footer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ve-footer-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  color: rgba(245, 241, 230, 0.78);
+  font-size: 13.5px;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.ve-footer-link:hover {
+  color: var(--gold-hi, #e8c547);
+}
+
+.ve-footer-bottom {
+  max-width: 1120px;
+  margin: 36px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 12.5px;
+  color: rgba(245, 241, 230, 0.54);
+}
+
+.ve-breadcrumbs {
+  padding: 16px 20px 0;
+}
+
+.ve-breadcrumbs__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+}
+
+.ve-breadcrumbs__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ve-breadcrumbs__sep {
+  color: rgba(232, 197, 71, 0.45);
+}
+
+.ve-breadcrumbs__link {
+  color: rgba(245, 241, 230, 0.7);
+  text-decoration: none;
+}
+
+.ve-breadcrumbs__link:hover {
+  color: var(--gold-hi, #e8c547);
+}
+
+.ve-breadcrumbs__current {
+  color: var(--gold-hi, #e8c547);
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .ve-footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px 20px;
+  }
+}
+
+@media (max-width: 560px) {
+  .ve-footer {
+    padding: 44px 16px 146px;
+  }
+
+  .ve-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}

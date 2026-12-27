@@ -1,0 +1,62 @@
+.ve-brand-lockup {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 0 auto 14px;
+}
+
+.ve-brand-lockup__rule {
+  flex: 1;
+  max-width: 150px;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    color-mix(in srgb, var(--text, #f5f1e6) 65%, transparent)
+  );
+}
+
+.ve-brand-lockup__rule--right {
+  background: linear-gradient(
+    to left,
+    transparent,
+    color-mix(in srgb, var(--text, #f5f1e6) 65%, transparent)
+  );
+}
+
+.ve-brand-lockup__text {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.02em;
+  font-family: var(--font-display, 'Oswald', 'Sora', sans-serif);
+  font-size: clamp(22px, 3.4vw, 32px);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.ve-brand-lockup__text--compact {
+  font-size: 16px;
+}
+
+.ve-brand-lockup__base {
+  color: var(--text, #f5f1e6);
+}
+
+.ve-brand-lockup__spot {
+  display: inline-flex;
+  align-items: center;
+  color: var(--accent, var(--gold-hi, #e8c547));
+}
+
+.ve-brand-lockup__globe {
+  width: 0.88em;
+  height: 0.88em;
+  margin: 0 0.03em;
+  color: var(--accent, var(--gold-hi, #e8c547));
+  flex-shrink: 0;
+}

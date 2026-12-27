@@ -1,0 +1,19 @@
+.side-rays-wrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.side-rays-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.side-rays-fallback {
+  position: absolute;
+  inset: 0;
+  opacity: 0.45;
+}

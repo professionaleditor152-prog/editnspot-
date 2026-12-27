@@ -1,0 +1,125 @@
+/* Scoped typography, vertical rhythm, chips, trust line & fade-up ONLY for .ve-hero */
+
+.ve-hero-eyebrow {
+  margin: 0 0 10px;
+  font-family: 'Sora', 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold-hi);
+}
+
+.ve-hero-h1 {
+  margin: 0 0 14px;
+  font-family: 'Sora', 'Inter', system-ui, sans-serif;
+  font-size: clamp(2.1rem, 5.6vw, 4.15rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.ve-hero-h1 em {
+  font-style: normal;
+  color: var(--gold-hi);
+}
+
+.ve-hero-sub {
+  margin: 0 auto 18px;
+  max-width: 74ch;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: clamp(15px, 1.8vw, 17.5px);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--muted);
+  text-wrap: balance;
+}
+
+.ve-hero-chips {
+  margin: 0 0 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 10px;
+  list-style: none;
+  padding: 0;
+}
+
+.ve-hero-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 162, 39, 0.32);
+  background: var(--glass, rgba(255, 255, 255, 0.04));
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.ve-hero-chip-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-hi);
+  flex-shrink: 0;
+}
+
+.ve-hero .ve-hero-actions {
+  margin-bottom: 20px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 600;
+}
+
+.ve-hero-trust {
+  margin: 0 auto;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+/* CSS-only subtle fade-up on load for Hero text only (400ms, once) */
+@keyframes ve-hero-text-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ve-hero-fade {
+  animation: ve-hero-text-in 400ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.ve-hero-fade--2 {
+  animation-delay: 50ms;
+}
+
+.ve-hero-fade--3 {
+  animation-delay: 100ms;
+}
+
+.ve-hero-fade--4 {
+  animation-delay: 150ms;
+}
+
+.ve-hero-fade--5 {
+  animation-delay: 200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ve-hero-fade {
+    animation: none;
+  }
+}

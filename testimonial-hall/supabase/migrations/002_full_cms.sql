@@ -1,0 +1,4 @@
+-- Mirrors root supabase/migrations/002_full_cms.sql for convenience when running CLI from testimonial-hall/
+-- Please keep both migrations in sync.
+-- Run 001_init.sql first, then 002_full_cms.sql.
+-- See ../../supabase/migrations/002_full_cms.sql for canonical copy.

@@ -1,0 +1,181 @@
+service,cluster_intent,keyword,term_type,buyer_intent_1_to_5,relevance_1_to_5,competition_page1_1_to_5_lower_better,proof_1_to_5,wave,target_url,notes
+Video Editing,Head (Natural Use Only),videography,One-word,2,3,5,4,Head-Only (No Target),/services/video-editing/,Too broad for new domain; use naturally in copy
+Video Editing,Head (Natural Use Only),editing,One-word,2,4,5,4,Head-Only (No Target),/services/video-editing/,Ambiguous intent (photo/text/video); never target standalone
+Video Editing,Head (Natural Use Only),reels,One-word,2,4,5,5,Head-Only (No Target),/services/video-editing/,Navigational/platform intent; pair with editing modifiers
+Video Editing,Core Video Editing Services,video editing,Two-word,3,5,5,5,Wave 3 (Month 6+),/services/video-editing/,High national/global competition; build authority via Wave 1-2 first
+Video Editing,Core Video Editing Services,reel editing,Two-word,4,5,4,5,Wave 2 (Months 3-6),/services/video-editing/,Strong commercial service intent for short-form brands
+Video Editing,Core Video Editing Services,video editor,Two-word,4,5,5,5,Wave 3 (Month 6+),/services/video-editing/,Mix of hiring/tool intent; requires domain trust
+Video Editing,Core Video Editing Services,promo video,Two-word,4,5,4,4,Wave 2 (Months 3-6),/services/video-editing/,Commercial ad & launch film buyers
+Video Editing,Core Video Editing Services,shorts editing,Two-word,4,4,4,4,Wave 2 (Months 3-6),/services/video-editing/,YouTube Shorts commercial demand
+Video Editing,Small Business & Niche Video Editing,video editing services for small business,Long-tail,5,5,3,4,Wave 1 (Months 0-3),/services/video-editing/,Primary commercial Wave 1 cluster for SMB buyers
+Video Editing,Clinic & Doctor Reels Niche,reel editing service for doctors,Long-tail,5,5,2,5,Wave 1 (Months 0-3),/services/video-editing/,High niche fit with clinic/medical samples upon permission
+Video Editing,Freelance Video Editor Hiring (India Guide),hire freelance video editor from India,Long-tail,5,5,3,5,Wave 2 (Months 3-6),/blog/freelance-video-editor-india/,Targets overseas/Singapore/India buyers hiring Indian editor
+Video Editing,YouTube Editing Niche,affordable YouTube video editing service,Long-tail,5,4,3,4,Wave 1 (Months 0-3),/services/video-editing/,Budget-conscious creators and educator channels
+Video Editing,Clinic & Doctor Reels Niche,monthly reels editing package for clinics,Long-tail,5,5,2,5,Wave 1 (Months 0-3),/services/video-editing/,High recurring retainer intent from medical clinics
+Video Editing,Clinic & Doctor Reels Niche,healthcare video editing service India,Long-tail,5,5,2,5,Wave 1 (Months 0-3),/services/video-editing/,Clinic/hospital promo & awareness reels
+Video Editing,Commercial Promo Editing,business promotional video editing service,Long-tail,5,5,3,4,Wave 1 (Months 0-3),/services/video-editing/,Product/shop launch reels and brand commercials
+Video Editing,Food & Retail Video Editing,restaurant reel editing service,Long-tail,5,5,2,4,Wave 1 (Months 0-3),/services/video-editing/,Matches food & hospitality sample edits
+Video Editing,Instagram Reels Retention,Instagram reels editing service for brands,Long-tail,5,5,3,5,Wave 2 (Months 3-6),/services/video-editing/,Commercial brand accounts scaling short-form video
+Video Editing,Bilingual Captions Editing,Tamil and English video caption editing,Long-tail,4,5,1,4,Wave 1 (Months 0-3),/blog/freelance-video-editor-india/,Regional bilingual differentiator with low SERP competition
+Video Editing,Event & Cinema Video Editing,event aftermovie video editing service,Long-tail,4,5,2,5,Wave 1 (Months 0-3),/portfolio/,Showcases live event & highlight work
+Video Editing,Speed Ramp & Commercial Editing,speed ramp reel editing for products,Long-tail,4,5,2,4,Wave 1 (Months 0-3),/portfolio/,Visual portfolio differentiator for product promos
+Video Editing,Freelance Video Editor Hiring (India Guide),freelance video editor in Tamil Nadu,Location,5,5,2,5,Wave 1 (Months 0-3),/blog/freelance-video-editor-india/,Dedicated first blog post regional target
+Video Editing,Freelance Video Editor Hiring (India Guide),freelance video editor in Chennai,Location,5,5,3,5,Wave 2 (Months 3-6),/blog/freelance-video-editor-india/,Covered naturally inside regional post without doorway page
+Video Editing,Freelance Video Editor Hiring (India Guide),video editor in Salem Tamil Nadu,Location,5,5,1,5,Wave 1 (Months 0-3),/blog/freelance-video-editor-india/,Low-competition regional Tamil Nadu search query
+Video Editing,Freelance Video Editor Hiring (India Guide),video editor in Coimbatore,Location,5,5,2,5,Wave 1 (Months 0-3),/blog/freelance-video-editor-india/,Industrial & commercial TN market query
+Video Editing,Freelance Video Editor Hiring (India Guide),video editor in Trichy,Location,5,5,1,4,Wave 1 (Months 0-3),/blog/freelance-video-editor-india/,Local TN clinics & education institutions query
+Video Editing,Freelance Video Editor Hiring (India Guide),video editor in Dharmapuri,Location,5,5,1,4,Wave 1 (Months 0-3),/blog/freelance-video-editor-india/,Ultra-low competition TN query covered in Post 1
+Video Editing,Freelance Video Editor Hiring (India Guide),freelance video editor India,Location,5,5,4,5,Wave 2 (Months 3-6),/blog/freelance-video-editor-india/,Core Post 1 headline cluster
+Video Editing,International Remote Video Editing,video editing services for Singapore businesses,Location,5,5,3,4,Wave 2 (Months 3-6),/services/video-editing/,Leverages Singapore work experience proof
+Video Editing,International Remote Video Editing,outsource video editing from Singapore to India,Location,5,5,2,4,Wave 2 (Months 3-6),/services/video-editing/,B2B cross-border cost & turnaround advantage
+Video Editing,International Remote Video Editing,video editing service for US UK UAE businesses,Location,5,5,3,4,Wave 3 (Month 6+),/services/video-editing/,Global Wave 3 expansion after India/Singapore traction
+Content Writing,Head (Natural Use Only),writing,One-word,1,3,5,3,Head-Only (No Target),/services/content-writing/,Too broad; use naturally
+Content Writing,Head (Natural Use Only),content,One-word,1,3,5,3,Head-Only (No Target),/services/content-writing/,Too broad; use naturally
+Content Writing,Head (Natural Use Only),copywriting,One-word,2,4,5,3,Head-Only (No Target),/services/content-writing/,Global head term; requires established authority
+Content Writing,Core Content Writing Services,content writing,Two-word,3,5,5,3,Wave 3 (Month 6+),/services/content-writing/,Broad service head term
+Content Writing,Core Content Writing Services,content writer,Two-word,4,5,5,3,Wave 3 (Month 6+),/services/content-writing/,High competition from marketplaces & agencies
+Content Writing,Core Content Writing Services,blog writing,Two-word,4,5,4,3,Wave 2 (Months 3-6),/services/content-writing/,Clear deliverable focus
+Content Writing,Core Content Writing Services,website copy,Two-word,4,5,4,3,Wave 2 (Months 3-6),/services/content-writing/,Direct buyer intent for site launches
+Content Writing,Core Content Writing Services,SEO writing,Two-word,4,5,4,3,Wave 2 (Months 3-6),/services/content-writing/,Bridges content and organic growth
+Content Writing,Small Business Content Writing,content writing services for small business,Long-tail,5,5,3,3,Wave 1 (Months 0-3),/services/content-writing/,Primary Wave 1 landing-page anchor
+Content Writing,SEO Blog Writing,SEO blog writing service in India,Long-tail,5,5,3,3,Wave 2 (Months 3-6),/services/content-writing/,High-intent monthly content retainers
+Content Writing,Startup & Website Copywriting,website content writer for startups,Long-tail,5,5,3,3,Wave 1 (Months 0-3),/services/content-writing/,Pairs directly with new website launches
+Content Writing,Social Media Copywriting,social media caption writing service,Long-tail,5,5,2,4,Wave 1 (Months 0-3),/services/content-writing/,Cross-sell directly with Instagram reel editing
+Content Writing,Healthcare Content Writing,medical content writing for clinics and doctors,Long-tail,5,5,2,4,Wave 1 (Months 0-3),/services/content-writing/,Doctor-reviewed educational blog & reel scripts
+Content Writing,Video Script Writing,reel script writing service for brands,Long-tail,5,5,2,4,Wave 1 (Months 0-3),/services/content-writing/,Complements 3-second hook video production
+Content Writing,Landing Page Copywriting,landing page copywriting for local business,Long-tail,5,5,2,3,Wave 1 (Months 0-3),/services/content-writing/,Conversion copy for service & WhatsApp funnels
+Content Writing,Product Description Writing,product description writing service India,Long-tail,4,4,3,3,Wave 2 (Months 3-6),/services/content-writing/,D2C & consumer brand product copy
+Content Writing,About Page Copywriting,company profile and about page content writing,Long-tail,5,4,2,3,Wave 1 (Months 0-3),/services/content-writing/,Common bottleneck for SMB websites
+Content Writing,Affordable Copywriting,affordable website content writing package,Long-tail,5,5,2,3,Wave 1 (Months 0-3),/services/content-writing/,Budget-transparent small business bundle
+Content Writing,Service Page Copywriting,service page SEO copywriting for agencies,Long-tail,4,4,2,3,Wave 1 (Months 0-3),/services/content-writing/,Structured service pages built to rank
+Content Writing,Bilingual Brand Messaging,English and Tamil script writing for ads,Long-tail,4,5,1,4,Wave 1 (Months 0-3),/services/content-writing/,Regional cultural nuance few global writers offer
+Content Writing,Content Strategy & Planning,content calendar and caption package,Long-tail,4,4,2,3,Wave 1 (Months 0-3),/services/content-writing/,Monthly content planning support
+Content Writing,Informational Content Guide,how to write service page copy that converts,Long-tail,3,4,2,3,Wave 2 (Months 3-6),/blog/,Editorial top-of-funnel feeder linking to content writing
+Content Writing,B2B Content Writing,freelance B2B content writer India,Long-tail,5,4,3,3,Wave 2 (Months 3-6),/services/content-writing/,Mid-funnel B2B SaaS & agency buyers
+Content Writing,Regional Content Writing,content writing service in Tamil Nadu,Location,5,5,2,3,Wave 1 (Months 0-3),/services/content-writing/,Low-competition state-level intent
+Content Writing,Regional Content Writing,content writer in Chennai for websites,Location,5,4,3,3,Wave 2 (Months 3-6),/services/content-writing/,Major metro commercial demand
+Content Writing,Regional Content Writing,content writing services in Coimbatore,Location,5,4,2,3,Wave 1 (Months 0-3),/services/content-writing/,Manufacturing & B2B cluster in TN
+Content Writing,Regional Content Writing,content writing agency in Salem,Location,5,4,1,3,Wave 1 (Months 0-3),/services/content-writing/,Very low SERP competition in Tier-2 TN
+Content Writing,National Content Writing,freelance content writer India for blogs,Location,5,5,3,3,Wave 2 (Months 3-6),/services/content-writing/,Wave 2 Indian SME & agency market
+Content Writing,International Content Writing,SEO content writer for Singapore small business,Location,5,5,3,3,Wave 2 (Months 3-6),/services/content-writing/,ASEAN B2B English web & blog copy
+Content Writing,International Content Writing,content writing for US UK UAE businesses,Location,5,4,4,3,Wave 3 (Month 6+),/services/content-writing/,Global remote retainer expansion
+Website Development,Head (Natural Use Only),website,One-word,2,4,5,4,Head-Only (No Target),/services/website-development/,Too vague; never target standalone
+Website Development,Head (Natural Use Only),development,One-word,1,3,5,4,Head-Only (No Target),/services/website-development/,Ambiguous (real estate vs software); natural use only
+Website Development,Head (Natural Use Only),webdesign,One-word,2,4,5,4,Head-Only (No Target),/services/website-development/,Too broad for new domain
+Website Development,Core Custom Web Dev,website development,Two-word,4,5,5,5,Wave 3 (Month 6+),/services/website-development/,High competition; build Wave 1/2 proof first
+Website Development,Core Custom Web Dev,web developer,Two-word,4,5,5,5,Wave 3 (Month 6+),/services/website-development/,Mixed job-seeker & buyer intent
+Website Development,Core Custom Web Dev,web design,Two-word,4,5,5,4,Wave 3 (Month 6+),/services/website-development/,Dominated by huge global directories
+Website Development,Core Custom Web Dev,React developer,Two-word,4,5,4,5,Wave 2 (Months 3-6),/services/website-development/,Technical stack buyer intent matching Vite/React
+Website Development,Core Custom Web Dev,custom website,Two-word,5,5,4,4,Wave 2 (Months 3-6),/services/website-development/,Separates custom dev from cheap template builders
+Website Development,SMB Custom Web Development,website development services for small business,Long-tail,5,5,4,4,Wave 1 (Months 0-3),/services/website-development/,Primary custom-dev service anchor
+Website Development,Custom Feature & Portfolio Builds,responsive business website development,Long-tail,5,5,3,5,Wave 1 (Months 0-3),/services/website-development/,Mobile-first performance focus
+Website Development,Custom Feature & Portfolio Builds,custom React website development service,Long-tail,5,5,3,5,Wave 1 (Months 0-3),/services/website-development/,Exact technical strength (React + Vite + Supabase)
+Website Development,Custom Healthcare Web Development,clinic appointment website development India,Long-tail,5,5,2,4,Wave 1 (Months 0-3),/services/website-development/,WhatsApp/booking workflow + medical UX
+Website Development,Video-First Brand Websites,portfolio website developer for creators and brands,Long-tail,5,5,2,5,Wave 1 (Months 0-3),/services/website-development/,Showcases Wistia + interactive video showcase craft
+Website Development,Fast & SEO-Ready Builds,SEO friendly website development service,Long-tail,5,5,3,4,Wave 1 (Months 0-3),/services/website-development/,Clean semantic HTML & Core Web Vitals engineering
+Website Development,Fast & SEO-Ready Builds,fast loading landing page development,Long-tail,5,5,3,5,Wave 1 (Months 0-3),/services/website-development/,Targets ad-campaign landing pages
+Website Development,CMS & Admin Web Builds,website with admin panel development India,Long-tail,5,5,2,5,Wave 1 (Months 0-3),/services/website-development/,Directly backed by custom Supabase CMS capabilities
+Website Development,CMS & Admin Web Builds,Supabase website development freelancer,Long-tail,4,5,1,5,Wave 1 (Months 0-3),/services/website-development/,Low-competition technical niche keyword
+Website Development,Website Redesign & Speed Fix,business website redesign and speed optimization,Long-tail,5,5,3,4,Wave 2 (Months 3-6),/services/website-development/,Upgrading slow template sites for ranking & conversions
+Website Development,Agency White-Label Dev,white label web developer India for agencies,Long-tail,5,4,3,4,Wave 2 (Months 3-6),/services/website-development/,Subcontracting opportunity with marketing agencies
+Website Development,Conversion & WhatsApp Integration,website development with WhatsApp integration,Long-tail,5,5,2,5,Wave 1 (Months 0-3),/services/website-development/,High lead-capture priority for Indian/SG SMBs
+Website Development,Informational Dev vs Creation Guide,custom website development vs website builder cost,Long-tail,3,4,2,4,Wave 2 (Months 3-6),/blog/,Educates buyers & prevents overlap between the 2 pages
+Website Development,Ecommerce & Catalog Dev,custom product showcase website development,Long-tail,4,4,3,4,Wave 2 (Months 3-6),/services/website-development/,Brand catalogs with fast media embeds
+Website Development,Regional Web Development,affordable web developer in Tamil Nadu,Location,5,5,2,5,Wave 1 (Months 0-3),/services/website-development/,Strong Wave 1 Tamil Nadu commercial query
+Website Development,Regional Web Development,freelance web developer in Chennai,Location,5,5,4,5,Wave 2 (Months 3-6),/services/website-development/,Competitive metro market
+Website Development,Regional Web Development,website developer in Salem Tamil Nadu,Location,5,5,1,4,Wave 1 (Months 0-3),/services/website-development/,Low-competition Tier-2 Tamil Nadu city query
+Website Development,Regional Web Development,web development freelancer in Coimbatore,Location,5,5,3,4,Wave 1 (Months 0-3),/services/website-development/,Industrial/clinic business hub
+Website Development,National Web Development,hire website developer from India,Location,5,5,4,5,Wave 2 (Months 3-6),/services/website-development/,Remote outsourcing intent
+Website Development,International Web Development,freelance web developer Singapore,Location,5,5,4,4,Wave 2 (Months 3-6),/services/website-development/,Competitive SG hub; leverage Singapore experience
+Website Development,International Web Development,hire React web developer for Singapore SME,Location,5,5,2,5,Wave 2 (Months 3-6),/services/website-development/,Targeted Singapore SME custom web query
+Website Development,International Web Development,website development for US UK UAE startups,Location,5,4,4,4,Wave 3 (Month 6+),/services/website-development/,Global Wave 3 remote expansion
+Website Creation,Head (Natural Use Only),sitebuilder,One-word,2,3,5,3,Head-Only (No Target),/services/website-creation/,Tool-brand intent; avoid as target
+Website Creation,Head (Natural Use Only),webpage,One-word,1,3,5,3,Head-Only (No Target),/services/website-creation/,Informational head term only
+Website Creation,Core Website Creation,website creator,Two-word,4,4,4,4,Wave 2 (Months 3-6),/services/website-creation/,Slightly mixed with DIY tools; clarify service positioning
+Website Creation,Core Website Creation,website creation,Two-word,5,5,4,4,Wave 2 (Months 3-6),/services/website-creation/,Core service phrase for starter sites
+Website Creation,Core Website Creation,business website,Two-word,4,5,5,5,Wave 3 (Month 6+),/services/website-creation/,Broad commercial intent
+Website Creation,Core Website Creation,small website,Two-word,4,4,3,4,Wave 2 (Months 3-6),/services/website-creation/,Entry-level local shop websites
+Website Creation,Core Website Creation,website maker,Two-word,4,4,5,4,Wave 3 (Month 6+),/services/website-creation/,High DIY software overlap in SERPs
+Website Creation,Affordable Small Business Websites,create a website for my small business,Long-tail,5,5,3,4,Wave 1 (Months 0-3),/services/website-creation/,Primary beginner buyer query (check SERP overlap with dev)
+Website Creation,Affordable Small Business Websites,low cost website creation service,Long-tail,5,5,2,4,Wave 1 (Months 0-3),/services/website-creation/,Cost-sensitive SME starter package query
+Website Creation,One-Page Starter Websites,one page website for local business,Long-tail,5,5,2,4,Wave 1 (Months 0-3),/services/website-creation/,Fast, clean single-page starter site offer
+Website Creation,Clinic & Doctor Starter Websites,website maker for doctors and clinics,Long-tail,5,5,2,4,Wave 1 (Months 0-3),/services/website-creation/,Doctor profile + clinic hours + WhatsApp appointment link
+Website Creation,Affordable Small Business Websites,affordable website creation for startups India,Long-tail,5,5,3,4,Wave 1 (Months 0-3),/services/website-creation/,Starter site bundle with copy & GBP link
+Website Creation,Local Shop & Showroom Websites,shop website creation with WhatsApp order button,Long-tail,5,5,1,4,Wave 1 (Months 0-3),/services/website-creation/,Practical local retail conversion setup
+Website Creation,Personal & Professional Portfolios,personal portfolio website creation service,Long-tail,5,5,2,5,Wave 1 (Months 0-3),/services/website-creation/,Creators, doctors, coaches & consultants
+Website Creation,Academy & Coaching Websites,coaching center website creation India,Long-tail,5,4,2,3,Wave 1 (Months 0-3),/services/website-creation/,Tuition centers, preschools & institutes
+Website Creation,Food & Restaurant Starter Sites,restaurant menu website creation service,Long-tail,4,5,2,4,Wave 1 (Months 0-3),/services/website-creation/,Pairs well with restaurant photography & reels
+Website Creation,Launch-Ready Starter Sites,mobile friendly starter website package India,Long-tail,5,5,2,4,Wave 1 (Months 0-3),/services/website-creation/,Simple transparent turnkey launch offer
+Website Creation,Domain & Hosting Setup Sites,website creation with domain and SSL setup,Long-tail,5,4,2,4,Wave 1 (Months 0-3),/services/website-creation/,Non-technical owners needing guided setup
+Website Creation,Upgrade from Social-Only,first website for Instagram business India,Long-tail,5,5,1,4,Wave 1 (Months 0-3),/services/website-creation/,Converts Instagram-only sellers into searchable brands
+Website Creation,Quick Turnaround Websites,fast 7 day business website creation,Long-tail,5,5,2,4,Wave 1 (Months 0-3),/services/website-creation/,Turnaround promise if confirmed by Naveen
+Website Creation,Service Business Starter Sites,digital brochure website creation for services,Long-tail,4,5,2,4,Wave 1 (Months 0-3),/services/website-creation/,Clean 3-to-5 page credibility site
+Website Creation,Event & Brand Launch Pages,event registration landing page creation,Long-tail,4,4,2,4,Wave 1 (Months 0-3),/services/website-creation/,Pairs with event video production
+Website Creation,Informational Starter Guide,what pages does a small business website need,Long-tail,3,4,2,4,Wave 2 (Months 3-6),/blog/,Blog guide funneling readers to Website Creation
+Website Creation,Regional Website Creation,low cost website creation Tamil Nadu,Location,5,5,1,4,Wave 1 (Months 0-3),/services/website-creation/,Regional SMB entry package query
+Website Creation,Regional Website Creation,small business website maker in Chennai,Location,5,5,3,4,Wave 2 (Months 3-6),/services/website-creation/,Competitive Chennai starter web market
+Website Creation,Regional Website Creation,budget website design in Salem,Location,5,5,1,4,Wave 1 (Months 0-3),/services/website-creation/,Strong local small-business opportunity
+Website Creation,Regional Website Creation,affordable website creation in Trichy,Location,5,4,1,3,Wave 1 (Months 0-3),/services/website-creation/,Low-competition regional hub
+Website Creation,Regional Website Creation,small business website setup Dharmapuri,Location,5,4,1,3,Wave 1 (Months 0-3),/services/website-creation/,Ultra-local TN entry query
+Website Creation,International Starter Sites,simple business website creation Singapore,Location,5,5,3,4,Wave 2 (Months 3-6),/services/website-creation/,Boutique SMEs & home businesses in SG
+Website Creation,International Starter Sites,affordable business website creator US UK UAE,Location,5,4,3,4,Wave 3 (Month 6+),/services/website-creation/,Global solo founders & service providers
+Google Business Profile,Head (Natural Use Only),GBP,One-word,2,4,5,3,Head-Only (No Target),/services/google-business-profile/,Acronym has non-SEO meanings (currency GBP); never target alone
+Google Business Profile,Head (Natural Use Only),GMB,One-word,2,4,5,3,Head-Only (No Target),/services/google-business-profile/,Legacy acronym; reference naturally as formerly GMB
+Google Business Profile,Core GBP Creation,Google profile,Two-word,3,5,4,3,Wave 2 (Months 3-6),/services/google-business-profile/,Common colloquial Indian buyer search
+Google Business Profile,Core GBP Creation,business profile,Two-word,3,4,5,3,Wave 3 (Month 6+),/services/google-business-profile/,Generic; Google help docs dominate page 1
+Google Business Profile,Core GBP Creation,Google Maps,Two-word,2,4,5,3,Wave 3 (Month 6+),/services/google-business-profile/,Navigational term; must qualify with setup/service
+Google Business Profile,Core GBP Creation,Maps SEO,Two-word,4,5,4,3,Wave 2 (Months 3-6),/services/google-business-profile/,Clear local optimization buyer intent
+Google Business Profile,Core GBP Creation,GMB setup,Two-word,5,5,3,3,Wave 1 (Months 0-3),/services/google-business-profile/,Very common commercial shorthand still searched
+Google Business Profile,GBP Setup Service,Google Business Profile creation service,Long-tail,5,5,2,3,Wave 1 (Months 0-3),/services/google-business-profile/,Primary core service keyword (client retains ownership)
+Google Business Profile,GBP Verification & Maps Listing,how to add my business on Google Maps,Long-tail,4,5,4,3,Wave 2 (Months 3-6),/blog/,How-to blog tutorial linking cleanly to GBP service
+Google Business Profile,Clinic & Doctor GBP Niche,Google Business Profile setup for clinics,Long-tail,5,5,2,4,Wave 1 (Months 0-3),/services/google-business-profile/,Strongest niche crossover with medical clinic portfolio
+Google Business Profile,GBP Optimization Service,Google profile optimization service India,Long-tail,5,5,3,3,Wave 2 (Months 3-6),/services/google-business-profile/,Improving existing unoptimized local profiles
+Google Business Profile,Doctor & Hospital GBP Niche,Google Maps listing setup for doctors and hospitals,Long-tail,5,5,2,4,Wave 1 (Months 0-3),/services/google-business-profile/,Compliant primary/secondary medical categories & WhatsApp links
+Google Business Profile,New Business Maps Setup,Google Business Profile setup for new shop,Long-tail,5,5,1,3,Wave 1 (Months 0-3),/services/google-business-profile/,Retailers, cafes & local storefronts
+Google Business Profile,GBP Audit & Category Fix,Google Business Profile category and description optimization,Long-tail,4,5,2,3,Wave 1 (Months 0-3),/services/google-business-profile/,Fixing wrong categories & empty service lists
+Google Business Profile,Review Workflow & Strategy,compliant Google review collection strategy for clinics,Long-tail,4,5,2,3,Wave 1 (Months 0-3),/blog/,Ethical review growth guide (never fake reviews)
+Google Business Profile,GBP Guidelines & Compliance,Google Business Profile verification help with owner access,Long-tail,5,4,2,3,Wave 1 (Months 0-3),/services/google-business-profile/,Guides owners cleanly through verification without hijacking ownership
+Google Business Profile,Media Upload & Posting,Google Business Profile photo and post optimization,Long-tail,4,5,2,4,Wave 1 (Months 0-3),/services/google-business-profile/,Pairs well with clinic/restaurant photography shoots
+Google Business Profile,Restaurant GBP Niche,Google Maps SEO setup for restaurants and cafes,Long-tail,5,5,2,4,Wave 1 (Months 0-3),/services/google-business-profile/,Menu links, photos & local discovery
+Google Business Profile,Service Area Business GBP,service area business Google Business Profile setup,Long-tail,4,5,2,3,Wave 1 (Months 0-3),/services/google-business-profile/,Guides qualifying trades/clinics cleanly per Google rules
+Google Business Profile,GBP Tracking,track WhatsApp and website clicks on Google Business Profile,Long-tail,4,4,2,3,Wave 2 (Months 3-6),/blog/,UTM tracking educational article
+Google Business Profile,Multi-Service Local Bundle,website plus Google Business Profile setup package,Long-tail,5,5,1,4,Wave 1 (Months 0-3),/services/google-business-profile/,High-converting bundle for new local businesses
+Google Business Profile,GBP Services Section Setup,how to add services and products to Google Business Profile,Long-tail,3,4,2,3,Wave 2 (Months 3-6),/blog/,Tutorial article feeding GBP setup enquiries
+Google Business Profile,Regional GBP Setup,Google Business Profile setup Tamil Nadu,Location,5,5,1,3,Wave 1 (Months 0-3),/services/google-business-profile/,Very low competition regional service keyword
+Google Business Profile,Regional GBP Setup,Google Business Profile optimization Chennai,Location,5,5,3,3,Wave 2 (Months 3-6),/services/google-business-profile/,Major metro clinic & retail demand
+Google Business Profile,Regional GBP Setup,Google Maps business listing service Salem,Location,5,5,1,3,Wave 1 (Months 0-3),/services/google-business-profile/,Tier-2 TN storefront/clinic buyers
+Google Business Profile,Regional GBP Setup,Google Business Profile freelancer Coimbatore,Location,5,5,2,3,Wave 1 (Months 0-3),/services/google-business-profile/,Regional commercial hub
+Google Business Profile,Regional GBP Setup,Google Maps setup service Trichy,Location,5,4,1,3,Wave 1 (Months 0-3),/services/google-business-profile/,Low-competition TN city query
+Google Business Profile,Regional GBP Setup,Google profile setup Dharmapuri,Location,5,4,1,3,Wave 1 (Months 0-3),/services/google-business-profile/,Local region starter demand
+Google Business Profile,International GBP Setup,Google Business Profile optimization Singapore,Location,5,5,3,3,Wave 2 (Months 3-6),/services/google-business-profile/,SG storefront & clinic local pack visibility
+Google Business Profile,International GBP Setup,Google Business Profile setup for US UK UAE local businesses,Location,5,4,3,3,Wave 3 (Month 6+),/services/google-business-profile/,Remote GBP audit & optimization for overseas qualifying storefronts
+Basic SEO,Head (Natural Use Only),SEO,One-word,2,4,5,4,Head-Only (No Target),/services/seo/,Massive head term; use naturally across copy
+Basic SEO,Core Basic SEO,SEO services,Two-word,4,5,5,4,Wave 3 (Month 6+),/services/seo/,High competition; target only after domain authority grows
+Basic SEO,Core Basic SEO,local SEO,Two-word,4,5,5,4,Wave 3 (Month 6+),/services/seo/,Competitive broad modifier
+Basic SEO,Core Basic SEO,on-page SEO,Two-word,4,5,4,4,Wave 2 (Months 3-6),/services/seo/,Core technical/on-page deliverable
+Basic SEO,Core Basic SEO,technical SEO,Two-word,4,5,4,4,Wave 2 (Months 3-6),/services/seo/,Core strength with React/Vite/Schema builds
+Basic SEO,Core Basic SEO,website SEO,Two-word,4,5,4,4,Wave 2 (Months 3-6),/services/seo/,Buyer-friendly phrasing used by small owners
+Basic SEO,Small Business Basic SEO,basic SEO services for small business,Long-tail,5,5,3,4,Wave 1 (Months 0-3),/services/seo/,Primary Wave 1 landing-page cluster
+Basic SEO,New Website Foundation SEO,affordable SEO for new website,Long-tail,5,5,2,4,Wave 1 (Months 0-3),/services/seo/,Natural add-on for every newly launched site
+Basic SEO,Local SEO Tamil Nadu,local SEO service in Tamil Nadu,Long-tail,5,5,2,4,Wave 1 (Months 0-3),/services/seo/,Strong regional ownership opportunity
+Basic SEO,On-Page Optimization Service,on-page SEO service for small websites,Long-tail,5,5,2,4,Wave 1 (Months 0-3),/services/seo/,Titles, H1s, image alt text, internal links & speed
+Basic SEO,Clinic & Medical SEO Niche,local SEO service for clinics and doctors India,Long-tail,5,5,2,4,Wave 1 (Months 0-3),/services/seo/,High-ROI healthcare discovery + compliant trust structure
+Basic SEO,React & JS Website SEO,SEO setup for React and Vite websites,Long-tail,5,5,1,5,Wave 1 (Months 0-3),/services/seo/,Deep engineering advantage vs generic agencies
+Basic SEO,Search Console & Sitemap Setup,Google Search Console and sitemap setup service,Long-tail,5,5,2,4,Wave 1 (Months 0-3),/services/seo/,Foundational indexing setup for non-technical founders
+Basic SEO,Schema Markup Implementation,schema markup implementation for small business website,Long-tail,4,5,2,4,Wave 1 (Months 0-3),/services/seo/,Clean JSON-LD matching visible content
+Basic SEO,SEO Audit & Cleanup,one time basic SEO setup for business website,Long-tail,5,5,2,4,Wave 1 (Months 0-3),/services/seo/,Honest one-time foundation package without lock-in retainers
+Basic SEO,Core Web Vitals Speed Fix,Core Web Vitals mobile speed optimization India,Long-tail,5,5,3,4,Wave 2 (Months 3-6),/services/seo/,LCP/INP/CLS tuning for slow sites
+Basic SEO,Video & YouTube Embed SEO,video SEO and schema setup for service websites,Long-tail,4,5,1,4,Wave 1 (Months 0-3),/services/seo/,VideoObject markup + lazy-loaded Wistia embeds
+Basic SEO,Educational Beginner SEO,on-page SEO checklist for new business website,Long-tail,3,5,3,4,Wave 2 (Months 3-6),/blog/,Editorial guide driving enquiries to /services/seo/
+Basic SEO,Educational Local SEO,how small businesses rank locally without paid ads,Long-tail,3,5,2,3,Wave 2 (Months 3-6),/blog/,Supports Google Search Essentials transparent approach
+Basic SEO,Educational Technical SEO,why client side websites struggle to rank on Google,Long-tail,3,5,2,4,Wave 2 (Months 3-6),/blog/,Demonstrates senior technical SEO engineering authority
+Basic SEO,Clean Site Migration SEO,301 redirect and URL structure cleanup service,Long-tail,4,4,2,4,Wave 1 (Months 0-3),/services/seo/,Prevents lost traffic during redesigns
+Basic SEO,Local Citations & Consistency,NAP consistency and local SEO audit India,Long-tail,4,4,2,3,Wave 1 (Months 0-3),/services/seo/,Off-page accuracy across directories & profiles
+Basic SEO,Regional SEO Services,affordable SEO services in Chennai,Location,5,5,3,4,Wave 2 (Months 3-6),/services/seo/,Competitive Chennai SMB SEO market
+Basic SEO,Regional SEO Services,local SEO freelancer in Salem,Location,5,5,1,4,Wave 1 (Months 0-3),/services/seo/,Very low-competition local market
+Basic SEO,Regional SEO Services,basic SEO service Coimbatore,Location,5,5,2,4,Wave 1 (Months 0-3),/services/seo/,Manufacturing, clinics & retail buyers
+Basic SEO,Regional SEO Services,SEO services in Trichy for small business,Location,5,4,1,3,Wave 1 (Months 0-3),/services/seo/,Regional education & healthcare demand
+Basic SEO,Regional SEO Services,SEO help for Dharmapuri businesses,Location,5,4,1,3,Wave 1 (Months 0-3),/services/seo/,Local TN entry market
+Basic SEO,National Basic SEO,affordable SEO freelancer India for small business,Location,5,5,3,4,Wave 2 (Months 3-6),/services/seo/,National honest non-spam SEO positioning
+Basic SEO,International Basic SEO,basic SEO services for Singapore SMEs,Location,5,5,3,4,Wave 2 (Months 3-6),/services/seo/,ASEAN technical + local foundation package
+Basic SEO,International Basic SEO,technical and on-page SEO for US UK UAE small business,Location,5,4,3,4,Wave 3 (Month 6+),/services/seo/,Global Wave 3 remote expansion

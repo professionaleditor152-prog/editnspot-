@@ -1,0 +1,48 @@
+.plug-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 197, 71, 0.55);
+  background: linear-gradient(135deg, rgba(232, 197, 71, 0.16), rgba(201, 162, 39, 0.08));
+  color: #f5f1e6;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  color-scheme: dark;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+}
+
+.plug-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold-hi, #e8c547);
+  background: linear-gradient(135deg, rgba(232, 197, 71, 0.26), rgba(201, 162, 39, 0.14));
+  box-shadow: 0 12px 30px -12px rgba(201, 162, 39, 0.45);
+}
+
+.plug-btn__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(37, 211, 102, 0.16);
+  color: #4ade80;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plug-btn {
+    transition: none;
+  }
+  .plug-btn:hover {
+    transform: none;
+  }
+}

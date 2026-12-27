@@ -1,0 +1,168 @@
+.ve-afb {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 52px;
+  min-height: 52px;
+  width: fit-content;
+  max-width: 100%;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: 9999px;
+  border: 1px solid rgba(232, 197, 71, 0.55);
+  --icon-circle: 40px;
+  --icon-right: 6px;
+  --circle-inset-y: calc((100% - var(--icon-circle)) / 2);
+  padding: 0 24px;
+  padding-right: calc(var(--icon-circle) + var(--icon-right) + 16px);
+  white-space: nowrap;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  background-color: var(--btn-bg);
+  color: var(--btn-text);
+  box-shadow: 0 10px 26px -10px rgba(0, 0, 0, 0.75);
+}
+
+.ve-afb__label {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 1px;
+}
+
+.ve-afb__circle {
+  pointer-events: none;
+  position: absolute;
+  z-index: 2;
+  border-radius: 9999px;
+  background-color: var(--btn-fill-bg);
+  top: var(--circle-inset-y);
+  bottom: var(--circle-inset-y);
+  right: var(--icon-right);
+  left: calc(100% - var(--icon-right) - var(--icon-circle));
+  transition:
+    background-color var(--btn-duration) cubic-bezier(0.785, 0.135, 0.15, 0.86),
+    inset var(--btn-duration) cubic-bezier(0.785, 0.135, 0.15, 0.86);
+}
+
+.ve-afb:not([data-fill-disabled='true']):hover .ve-afb__circle,
+.ve-afb:not([data-fill-disabled='true']):focus-visible .ve-afb__circle,
+.ve-afb:not([data-fill-disabled='true'])[data-pressed='true'] .ve-afb__circle {
+  background-color: var(--btn-fill-bg-hover);
+  inset: 0;
+}
+
+.ve-afb__mask {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  padding-right: calc(var(--icon-circle) + var(--icon-right) + 16px);
+  color: var(--btn-fill-text);
+  clip-path: inset(
+    var(--circle-inset-y) var(--icon-right) var(--circle-inset-y)
+      calc(100% - var(--icon-right) - var(--icon-circle))
+  );
+  transition:
+    color var(--btn-duration) cubic-bezier(0.785, 0.135, 0.15, 0.86),
+    clip-path var(--btn-duration) cubic-bezier(0.785, 0.135, 0.15, 0.86);
+}
+
+.ve-afb:not([data-fill-disabled='true']):hover .ve-afb__mask,
+.ve-afb:not([data-fill-disabled='true']):focus-visible .ve-afb__mask,
+.ve-afb:not([data-fill-disabled='true'])[data-pressed='true'] .ve-afb__mask {
+  color: var(--btn-fill-text-hover);
+  clip-path: inset(0 0 0 0);
+}
+
+.ve-afb__mask-label {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 1px;
+  white-space: nowrap;
+}
+
+.ve-afb__icon {
+  pointer-events: none;
+  position: absolute;
+  right: var(--icon-right);
+  top: 50%;
+  z-index: 3;
+  display: inline-flex;
+  height: var(--icon-circle);
+  width: var(--icon-circle);
+  flex-shrink: 0;
+  transform: translateY(-50%);
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 9999px;
+  background-color: var(--btn-fill-bg);
+  color: var(--btn-arrow);
+  transition:
+    background-color var(--btn-duration) cubic-bezier(0.785, 0.135, 0.15, 0.86),
+    color var(--btn-duration) cubic-bezier(0.785, 0.135, 0.15, 0.86);
+}
+
+.ve-afb:not([data-fill-disabled='true']):hover .ve-afb__icon,
+.ve-afb:not([data-fill-disabled='true']):focus-visible .ve-afb__icon,
+.ve-afb:not([data-fill-disabled='true'])[data-pressed='true'] .ve-afb__icon {
+  background-color: var(--btn-fill-bg-hover);
+  color: var(--btn-arrow-hover);
+}
+
+.ve-afb__icon-svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  transform-origin: center;
+  color: currentColor;
+  transition: transform var(--btn-duration) cubic-bezier(0.785, 0.135, 0.15, 0.86);
+}
+
+.ve-afb__icon-svg--enter {
+  transform: translate(-170%, -50%) scale(0);
+}
+
+.ve-afb:not([data-fill-disabled='true']):hover .ve-afb__icon-svg--enter,
+.ve-afb:not([data-fill-disabled='true']):focus-visible .ve-afb__icon-svg--enter,
+.ve-afb:not([data-fill-disabled='true'])[data-pressed='true'] .ve-afb__icon-svg--enter {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.ve-afb__icon-svg--exit {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.ve-afb:not([data-fill-disabled='true']):hover .ve-afb__icon-svg--exit,
+.ve-afb:not([data-fill-disabled='true']):focus-visible .ve-afb__icon-svg--exit,
+.ve-afb:not([data-fill-disabled='true'])[data-pressed='true'] .ve-afb__icon-svg--exit {
+  transform: translate(70%, -50%) scale(0);
+}
+
+@media (max-width: 480px) {
+  .ve-afb {
+    width: 100%;
+    max-width: 320px;
+    justify-content: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ve-afb__circle,
+  .ve-afb__mask,
+  .ve-afb__icon,
+  .ve-afb__icon-svg {
+    transition: none !important;
+  }
+}

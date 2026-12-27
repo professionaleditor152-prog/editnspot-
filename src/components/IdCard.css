@@ -1,0 +1,143 @@
+.ve-id-stage {
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  padding-bottom: 40px;
+}
+
+.ve-id-pendulum {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ve-id-lanyard {
+  width: 28px;
+  height: 112px;
+  background: linear-gradient(180deg, #062b6b 0%, #0842a0 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.ve-id-clip {
+  margin-top: -4px;
+  width: 40px;
+  height: 24px;
+  border-radius: 6px;
+  background: linear-gradient(to bottom, #e5e5e5, #737373);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
+}
+
+.ve-id-badge {
+  margin-top: -4px;
+  width: 256px;
+  border-radius: 16px;
+  border: 1px solid var(--gold, #c9a227);
+  background: #000000;
+  padding: 20px;
+  text-align: center;
+  color: #ffffff;
+  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.85), 0 0 24px -10px rgba(201, 162, 39, 0.35);
+}
+
+.ve-id-slot {
+  width: 48px;
+  height: 8px;
+  margin: 0 auto 16px;
+  border-radius: 999px;
+  background: #404040;
+}
+
+.ve-id-wordmark {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.02em;
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.ve-id-wordmark-base {
+  color: var(--text, #f5f1e6);
+}
+
+.ve-id-wordmark-spot {
+  display: inline-flex;
+  align-items: center;
+  color: var(--gold-hi, #e8c547);
+}
+
+.ve-id-globe {
+  width: 0.88em;
+  height: 0.88em;
+  margin: 0 0.03em;
+  color: var(--gold-hi, #e8c547);
+  flex-shrink: 0;
+}
+
+.ve-id-avatar {
+  width: 112px;
+  height: 112px;
+  margin: 16px auto;
+  border-radius: 50%;
+  border: 2px solid var(--gold, #c9a227);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--gold-hi, #e8c547);
+  background: #0f0f0f;
+}
+
+.ve-id-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.ve-id-name {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.ve-id-skills {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.ve-id-skill-tag {
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 162, 39, 0.36);
+  background: rgba(201, 162, 39, 0.12);
+  color: var(--gold-hi, #e8c547);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.ve-id-footer {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #262626;
+  font-size: 13.5px;
+  color: #d4d4d4;
+}
+
+.ve-id-footer p {
+  margin: 2px 0;
+  word-break: break-all;
+}

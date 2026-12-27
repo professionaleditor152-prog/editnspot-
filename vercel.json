@@ -1,0 +1,21 @@
+{
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/video-editing", "destination": "/services/video-editing/", "statusCode": 301 },
+    { "source": "/video-editing/", "destination": "/services/video-editing/", "statusCode": 301 },
+    { "source": "/website-development", "destination": "/services/website-development/", "statusCode": 301 },
+    { "source": "/website-development/", "destination": "/services/website-development/", "statusCode": 301 },
+    { "source": "/digital-marketing", "destination": "/services/seo/", "statusCode": 301 },
+    { "source": "/digital-marketing/", "destination": "/services/seo/", "statusCode": 301 }
+  ],
+  "rewrites": [
+    {
+      "source": "/admin",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin/:path*",
+      "destination": "/index.html"
+    }
+  ]
+}

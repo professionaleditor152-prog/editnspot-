@@ -1,0 +1,98 @@
+.ve-share-wrap {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.ve-share-label {
+  margin: 0;
+  font-size: 11.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted, rgba(245, 241, 230, 0.72));
+  font-weight: 600;
+}
+
+.ve-share-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.ve-share-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.ve-share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.22s ease,
+    border-color 0.22s ease,
+    background-color 0.22s ease,
+    color 0.22s ease;
+}
+
+.ve-share-btn:hover,
+.ve-share-btn:focus-visible {
+  transform: translateY(-3px) scale(1.08);
+  box-shadow: 0 10px 24px -8px rgba(201, 162, 39, 0.5);
+  border-color: var(--gold-hi, #e8c547) !important;
+  color: var(--gold-hi, #e8c547) !important;
+}
+
+.ve-share-btn:active {
+  transform: scale(0.94);
+}
+
+.ve-share-tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: rgba(12, 12, 12, 0.94);
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  color: #f5f1e6;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 20;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+.ve-share-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 4px solid rgba(201, 162, 39, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ve-share-btn {
+    transition: none;
+  }
+  .ve-share-btn:hover,
+  .ve-share-btn:focus-visible {
+    transform: none;
+  }
+}

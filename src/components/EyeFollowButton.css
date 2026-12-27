@@ -1,0 +1,82 @@
+.eye-follow-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 52px;
+  padding: 6px 8px 6px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 197, 71, 0.48);
+  background: #14120c;
+  color: #f5f1e6;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 10px 26px -10px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(201, 162, 39, 0.14);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.eye-follow-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold-hi, #e8c547);
+  box-shadow: 0 14px 30px -12px rgba(201, 162, 39, 0.45), 0 0 0 1px rgba(232, 197, 71, 0.4);
+}
+
+.eye-follow-btn:active {
+  transform: translateY(0);
+}
+
+.eye-follow-btn__text {
+  white-space: nowrap;
+  line-height: 1.3;
+}
+
+.eye-follow-btn__eyes {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.eye-follow-btn__socket {
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.eye-follow-btn__eye {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: center;
+  transition: transform 0.1s ease-in-out;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.eye-follow-btn__pupil {
+  border-radius: 50%;
+  will-change: transform;
+  transition: opacity 0.08s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eye-follow-btn {
+    transition: none;
+  }
+  .eye-follow-btn:hover {
+    transform: none;
+  }
+  .eye-follow-btn__eye,
+  .eye-follow-btn__pupil {
+    transition: none;
+  }
+}

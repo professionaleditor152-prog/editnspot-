@@ -1,0 +1,12 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background-color: #231f29;
+  color: #f2ece2;
+  font-family: 'Newsreader', Georgia, serif;
+}
