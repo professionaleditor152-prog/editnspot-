@@ -27,7 +27,7 @@ export const DEFAULT_THEME_CONFIG: ThemeConfig = {
   ink: '#F4F2EE',
   radius: 16,
   displayFont: 'Oswald',
-  bodyFont: 'DM Sans',
+  bodyFont: 'Montserrat',
   monoFont: 'DM Mono',
   animationsEnabled: true,
 };
@@ -254,7 +254,7 @@ export function createInitialSnapshot(): CmsSnapshot {
         company: '',
         dates: '2023–Present',
         summary: 'Long-term growth editing partner generating organic viral momentum.',
-        bullets: ['200%+ growth for creators I edit for', '1M+ viral views across collaborations'],
+        bullets: ['200%+ growth for creators I edit for', '8M+ viral reel views across collaborations'],
         tools: ['CapCut', 'Photoshop'],
         image_url: '',
         video_id: null,
@@ -281,7 +281,7 @@ export function createInitialSnapshot(): CmsSnapshot {
       { id: 'num-2', value: 49, suffix: '+', label: 'Clients', published: true, sort_order: 1 },
       { id: 'num-3', value: 2, suffix: '+', label: 'Years', published: true, sort_order: 2 },
       { id: 'num-4', value: 98, suffix: '%', label: 'Satisfaction', published: true, sort_order: 3 },
-      { id: 'num-5', value: 1, suffix: 'M+', label: 'Viral Views', published: true, sort_order: 4 },
+      { id: 'num-5', value: 8, suffix: 'M+', label: 'Viral Reel', published: true, sort_order: 4 },
       { id: 'num-6', value: 0, suffix: '', label: 'Gained Singapore Work Experience', icon_url: '/singapore-experience.png', published: true, sort_order: 5 },
     ],
     social_links: [

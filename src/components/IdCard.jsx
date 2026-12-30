@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import BrandWordmark from './BrandWordmark';
 import './IdCard.css';
 
 const ME = {
@@ -9,23 +10,6 @@ const ME = {
   site: 'www.naveenvideoeditor.com',
   photo: '/naveen-portrait.jpg',
 };
-
-function BrandGlobeO() {
-  return (
-    <svg
-      className="ve-id-globe"
-      viewBox="0 0 36 36"
-      fill="none"
-      aria-hidden="true"
-    >
-      <circle cx="18" cy="18" r="14.5" stroke="currentColor" strokeWidth="2.4" />
-      <ellipse cx="18" cy="18" rx="7.2" ry="14.5" stroke="currentColor" strokeWidth="1.9" />
-      <line x1="3.5" y1="18" x2="32.5" y2="18" stroke="currentColor" strokeWidth="1.9" />
-      <line x1="6.2" y1="11" x2="29.8" y2="11" stroke="currentColor" strokeWidth="1.6" />
-      <line x1="6.2" y1="25" x2="29.8" y2="25" stroke="currentColor" strokeWidth="1.6" />
-    </svg>
-  );
-}
 
 export default function IdCard({ phone }) {
   const [imgError, setImgError] = useState(false);
@@ -44,14 +28,7 @@ export default function IdCard({ phone }) {
         <div className="ve-id-clip" aria-hidden="true" />
         <div className="ve-id-badge">
           <div className="ve-id-slot" aria-hidden="true" />
-          <p className="ve-id-wordmark" aria-label="EDITNSPOT">
-            <span className="ve-id-wordmark-base">EDITN</span>
-            <span className="ve-id-wordmark-spot">
-              SP
-              <BrandGlobeO />
-              T
-            </span>
-          </p>
+          <BrandWordmark withRules={false} compact className="ve-id-brand-lockup" />
           <div className="ve-id-avatar">
             {ME.photo && !imgError ? (
               <img

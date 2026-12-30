@@ -58,7 +58,7 @@ export default function Hero({ settings, clients = [] }) {
   return (
     <section id="hero" className="ve-hero">
       <div className="ve-hero-inner">
-        <BrandWordmark withRules />
+        <BrandWordmark withRules priority />
 
         {avatarVisible && (
           <img

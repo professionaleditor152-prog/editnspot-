@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import Reveal from './Reveal';
 import IdCard from './IdCard';
 import useInView from '../hooks/useInView';
@@ -130,16 +130,10 @@ function TimelineItem({ item, index, showClients, onToggleClients }) {
 
 export default function ExperienceTimeline({
   experience = [],
-  skills = [],
-  skillCategories = [],
-  videos = [],
   phone,
-  onOpenModal,
 }) {
   const wrapRef = useRef(null);
   const [lineProgress, setLineProgress] = useState(0);
-  const [skillsRef, skillsInView] = useInView({ threshold: 0.15, once: true });
-  const [activeCatId, setActiveCatId] = useState('all');
   const [showClients, setShowClients] = useState(() => {
     if (typeof window === 'undefined') return false;
     const h = (window.location.hash || '').replace(/^#\/?/, '').toLowerCase();
@@ -157,13 +151,6 @@ export default function ExperienceTimeline({
       return next;
     });
   };
-
-  const videoMap = useMemo(() => new Map(videos.map((v) => [v.id, v])), [videos]);
-
-  const visibleSkills = useMemo(() => {
-    if (activeCatId === 'all') return skills;
-    return skills.filter((s) => s.category_id === activeCatId);
-  }, [skills, activeCatId]);
 
   useEffect(() => {
     const reduced =
@@ -272,105 +259,9 @@ export default function ExperienceTimeline({
           </div>
         </Reveal>
 
-        <div className="ve-exp-subblock" ref={skillsRef}>
-          <Reveal delay={120}>
-            <h3 className="ve-subblock-title">Core Craft</h3>
-          </Reveal>
-
-          {skillCategories.length > 0 && (
-            <div className="ve-portfolio-tabs" style={{ marginBottom: '20px' }} role="tablist" aria-label="Skill categories">
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeCatId === 'all'}
-                className={`ve-tab-pill ${activeCatId === 'all' ? 'is-active' : ''}`}
-                onClick={() => setActiveCatId('all')}
-              >
-                All Skills
-              </button>
-              {skillCategories.map((cat) => (
-                <button
-                  key={cat.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={activeCatId === cat.id}
-                  className={`ve-tab-pill ${activeCatId === cat.id ? 'is-active' : ''}`}
-                  onClick={() => setActiveCatId(cat.id)}
-                >
-                  {cat.name}
-                </button>
-              ))}
-            </div>
-          )}
-
-          <div className="ve-skills-showcase">
+        <div className="ve-exp-subblock">
+          <div className="ve-skills-showcase ve-skills-showcase--solo">
             <IdCard phone={phone} />
-            <div className="ve-skills-grid">
-              {visibleSkills.map((skill, idx) => {
-                const parsedPct = parseInt(String(skill.level ?? skill.value ?? '90'), 10);
-                const pct = Number.isFinite(parsedPct) ? Math.max(10, Math.min(100, parsedPct)) : 90;
-                const linkedVid = skill.video_id ? videoMap.get(skill.video_id) : null;
-                return (
-                  <div key={skill.id || idx} className="ve-skill-row">
-                    <div className="ve-skill-top">
-                      <span>{skill.icon ? `${skill.icon} ` : ''}{skill.name}</span>
-                      <span className="ve-skill-pct">{skill.level || `${pct}%`}</span>
-                    </div>
-                    {skill.description && (
-                      <p style={{ margin: '2px 0 6px', fontSize: '12px', color: 'var(--muted)' }}>
-                        {skill.description}
-                      </p>
-                    )}
-                    <div
-                      className="ve-skill-track"
-                      role="progressbar"
-                      aria-label={skill.name}
-                      aria-valuenow={pct}
-                      aria-valuemin={0}
-                      aria-valuemax={100}
-                    >
-                      <div
-                        className="ve-skill-fill"
-                        style={{
-                          width: skillsInView ? `${pct}%` : '0%',
-                          transitionDelay: `${idx * 80}ms`,
-                        }}
-                      />
-                    </div>
-                    {linkedVid && onOpenModal && (
-                      <button
-                        type="button"
-                        onClick={() =>
-                          onOpenModal(
-                            [
-                              {
-                                title: skill.name,
-                                subtitle: linkedVid.title,
-                                videoId: linkedVid.id,
-                                video: linkedVid,
-                                vertical: linkedVid.player_config?.aspectRatio === '9:16',
-                              },
-                            ],
-                            0
-                          )
-                        }
-                        style={{
-                          marginTop: '6px',
-                          background: 'transparent',
-                          border: 0,
-                          padding: 0,
-                          color: 'var(--accent)',
-                          fontSize: '12px',
-                          cursor: 'pointer',
-                        }}
-                      >
-                        ▶ Watch Sample Reel
-                      </button>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
           </div>
         </div>
       </div>

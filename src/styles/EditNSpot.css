@@ -31,6 +31,10 @@
   margin: 0 auto 30px;
 }
 
+.ve-portfolio-tabs--bottom {
+  margin: 30px auto 0;
+}
+
 .ve-tab-pill {
   min-height: 44px;
   padding: 9px 12px;

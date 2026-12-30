@@ -71,7 +71,7 @@ export default function SeoHead({
       '@id': `${SITE_URL}/#organization`,
       name: 'EDITNSPOT',
       url: `${SITE_URL}/`,
-      logo: `${SITE_URL}/naveen-portrait.jpg`,
+      logo: `${SITE_URL}/editnspot-logo.webp`,
       image: ogImage,
       description:
         'EDITNSPOT by Naveen — Video Editing, Content Writing, Website Development, Website Creation, Google Business Profile Setup & Basic SEO serving India, Singapore, and global remote clients.',

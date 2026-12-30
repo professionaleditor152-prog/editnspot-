@@ -80,7 +80,7 @@ export default function TopBar({ pathname = '/', onBack }) {
             </button>
           )}
           <Link to="/" className="ve-topbar-brand" aria-label="EDITNSPOT Home">
-            <BrandWordmark withRules={false} compact />
+            <BrandWordmark withRules={false} compact priority />
           </Link>
         </div>
 

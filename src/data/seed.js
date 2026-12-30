@@ -31,7 +31,7 @@ export const SEED_NUMBERS = [
   { id: 'num-2', value: 49, suffix: '+', label: 'Clients', order: 1 },
   { id: 'num-3', value: 2, suffix: '+', label: 'Years', order: 2 },
   { id: 'num-4', value: 98, suffix: '%', label: 'Satisfaction', order: 3 },
-  { id: 'num-5', value: 1, suffix: 'M+', label: 'Viral Views', order: 4 },
+  { id: 'num-5', value: 8, suffix: 'M+', label: 'Viral Reel', order: 4 },
   { id: 'num-6', value: 0, suffix: '', label: 'Gained Singapore Work Experience', icon_url: '/singapore-experience.png', order: 5 },
 ];
 
@@ -90,7 +90,7 @@ export const SEED_EXPERIENCE = [
     dates: '2023–Present',
     bullets: [
       '200%+ growth for creators I edit for',
-      '1M+ viral views across collaborations',
+      '8M+ viral reel views across collaborations',
     ],
     tools: ['CapCut', 'Photoshop'],
     order: 1,

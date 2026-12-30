@@ -158,17 +158,31 @@ function mergeWithDefaults(partial: Partial<CmsSnapshot>): CmsSnapshot {
       ]
     : base.testimonials;
   const mergedStats = Array.isArray(partial.stats)
-    ? partial.stats.map((s) =>
-        s.id === 'num-6' && /commercial projects/i.test(String(s.label || ''))
-          ? {
-              ...s,
-              value: 0,
-              suffix: '',
-              label: 'Gained Singapore Work Experience',
-              icon_url: '/singapore-experience.png',
-            }
-          : s
-      )
+    ? partial.stats.map((s) => {
+        if (s.id === 'num-6' && /commercial projects/i.test(String(s.label || ''))) {
+          return {
+            ...s,
+            value: 0,
+            suffix: '',
+            label: 'Gained Singapore Work Experience',
+            icon_url: '/singapore-experience.png',
+          };
+        }
+        if (
+          (s.id === 'num-5' || s.sort_order === 4) &&
+          Number(s.value) === 1 &&
+          String(s.suffix || '').trim() === 'M+' &&
+          /^viral views$/i.test(String(s.label || '').trim())
+        ) {
+          return {
+            ...s,
+            value: 8,
+            suffix: 'M+',
+            label: 'Viral Reel',
+          };
+        }
+        return s;
+      })
     : base.stats;
 
   return {
@@ -187,6 +201,10 @@ function mergeWithDefaults(partial: Partial<CmsSnapshot>): CmsSnapshot {
       theme: {
         ...DEFAULT_THEME_CONFIG,
         ...(partial.site_settings?.theme || {}),
+        bodyFont:
+          !partial.site_settings?.theme?.bodyFont || partial.site_settings.theme.bodyFont === 'DM Sans'
+            ? 'Montserrat'
+            : partial.site_settings.theme.bodyFont,
       },
     },
   };

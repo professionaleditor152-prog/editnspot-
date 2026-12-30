@@ -97,6 +97,30 @@ export default function EditNSpot({
     onOpenModal(modalItems, idx);
   };
 
+  const renderCategoryTabs = (extraClass = '', ariaLabel = 'Video categories') => (
+    <div
+      className={`ve-portfolio-tabs ${extraClass}`.trim()}
+      role="tablist"
+      aria-label={ariaLabel}
+    >
+      {navCategories.map((cat) => {
+        const isActive = cat.id === 'all' ? activeCatId === 'all' : cat.id === activeCategory?.id;
+        return (
+          <button
+            key={cat.id}
+            type="button"
+            role="tab"
+            aria-selected={isActive}
+            className={`ve-tab-pill ${isActive ? 'is-active' : ''}`}
+            onClick={() => setActiveCatId(cat.id)}
+          >
+            {cat.name}
+          </button>
+        );
+      })}
+    </div>
+  );
+
   return (
     <section id="portfolio" className="ve-section">
         <div className="ve-container">
@@ -109,25 +133,7 @@ export default function EditNSpot({
             </Reveal>
           </div>
 
-          <Reveal delay={180}>
-            <div className="ve-portfolio-tabs" role="tablist" aria-label="Video categories">
-              {navCategories.map((cat) => {
-                const isActive = cat.id === 'all' ? activeCatId === 'all' : cat.id === activeCategory?.id;
-                return (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    className={`ve-tab-pill ${isActive ? 'is-active' : ''}`}
-                    onClick={() => setActiveCatId(cat.id)}
-                  >
-                    {cat.name}
-                  </button>
-                );
-              })}
-            </div>
-          </Reveal>
+          <Reveal delay={180}>{renderCategoryTabs()}</Reveal>
 
           {(activeCategory?.id === 'cat-cinema-stars' || /cinema/i.test(activeCategory?.name || '')) &&
             CINEMA_ACTOR_LOGOS.length > 0 && (
@@ -206,6 +212,10 @@ export default function EditNSpot({
               );
             })}
           </div>
+
+          <Reveal delay={120}>
+            {renderCategoryTabs('ve-portfolio-tabs--bottom', 'Browse more video categories')}
+          </Reveal>
 
           {settings.canvaUrl && (
             <Reveal delay={240}>

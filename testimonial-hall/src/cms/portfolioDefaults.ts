@@ -49,6 +49,7 @@ const WISTIA_HASHED_IDS: Record<string, string> = {
   'vid-test-janani': 'topz3pimib',
   'vid-test-sr-home': 'ryj7kcqunc',
   'vid-test-fasa': 'fu7msha8hf',
+  'vid-test-phoenix-chord': 'vkr0k32xsv',
 };
 
 interface RawSpec {
@@ -609,6 +610,21 @@ const TESTIMONIAL_SPECS = [
     year: 2026,
     featured: true,
     sort_order: 3,
+  },
+  {
+    id: 'test-phoenix-chord',
+    videoId: 'vid-test-phoenix-chord',
+    client_name: 'Phoenix & Chord Academy',
+    client_role: 'Music & Education Academy',
+    brand: 'Chord Music Academy · Phoenix · Homescape',
+    quote:
+      'Most promising academy collaboration — warm client feedback on quality edits and value-driven storytelling.',
+    rel: '/videos/testimonial-phoenix-chord.mp4',
+    thumb: '/thumbs/testimonial-phoenix-chord.webp',
+    duration: 26,
+    year: 2026,
+    featured: true,
+    sort_order: 4,
   },
 ];
 

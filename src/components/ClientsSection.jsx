@@ -14,17 +14,20 @@ function getInitials(name) {
 }
 
 export default function ClientsSection({ settings, clients, industries, onOpenModal }) {
-  const [selectedIndustry, setSelectedIndustry] = useState('All');
-
   const filterNames = useMemo(() => {
     const names = industries.map((i) => i.name).filter(Boolean);
     return [...names, 'All'];
   }, [industries]);
 
+  const [selectedIndustry, setSelectedIndustry] = useState(() =>
+    industries.some((i) => i.name === 'Medical') ? 'Medical' : 'All'
+  );
+
   const filteredClients = useMemo(() => {
-    if (selectedIndustry === 'All') return clients;
-    return clients.filter((c) => c.industry === selectedIndustry);
-  }, [clients, selectedIndustry]);
+    const active = filterNames.includes(selectedIndustry) ? selectedIndustry : 'All';
+    if (active === 'All') return clients;
+    return clients.filter((c) => c.industry === active);
+  }, [clients, filterNames, selectedIndustry]);
 
   const openClientSamples = (client) => {
     const urls = Array.isArray(client.sampleVideoUrls)

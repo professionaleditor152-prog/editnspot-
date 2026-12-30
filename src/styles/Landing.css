@@ -22,6 +22,7 @@ html {
   scroll-behavior: smooth;
   background-color: var(--bg);
   color: var(--text);
+  --font-small: 'Montserrat', 'Inter', system-ui, sans-serif;
   overflow-x: clip;
 }
 
@@ -30,7 +31,7 @@ body {
   min-height: 100vh;
   background-color: var(--bg);
   color: var(--text);
-  font-family: 'Inter', 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-small);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -102,15 +103,17 @@ button {
 
 .ve-eyebrow {
   margin: 0 0 8px;
+  font-family: var(--font-small);
   text-transform: uppercase;
-  letter-spacing: 0.3em;
+  letter-spacing: 0.32em;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--gold);
 }
 
 .ve-h1 {
   margin: 0 0 12px;
+  font-family: 'Sora', 'Inter', system-ui, sans-serif;
   font-size: clamp(32px, 5vw, 62px);
   line-height: 1.06;
   font-weight: 700;
@@ -125,6 +128,7 @@ button {
 
 .ve-section-title {
   margin: 0 0 16px;
+  font-family: 'Sora', 'Inter', system-ui, sans-serif;
   font-size: clamp(32px, 6vw, 60px);
   line-height: 1.08;
   font-weight: 700;
@@ -134,6 +138,7 @@ button {
 
 .ve-cta-title {
   margin: 0 0 18px;
+  font-family: 'Sora', 'Inter', system-ui, sans-serif;
   font-size: clamp(30px, 5.5vw, 64px);
   line-height: 1.1;
   font-weight: 700;
@@ -143,10 +148,12 @@ button {
 
 .ve-sub {
   margin: 0;
-  font-size: clamp(16px, 2vw, 20px);
+  font-family: var(--font-small);
+  font-size: clamp(15px, 1.9vw, 18px);
+  font-weight: 400;
   color: var(--muted);
   max-width: 600px;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 .ve-center-header {
@@ -275,8 +282,10 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 13px;
-  letter-spacing: 0.16em;
+  font-family: var(--font-small);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--muted);
   text-decoration: none;

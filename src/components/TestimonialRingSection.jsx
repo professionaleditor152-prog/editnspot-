@@ -7,6 +7,7 @@ import { placeholderThumb, thumbOf } from '../lib/youtube';
 
 const TESTIMONIAL_LOGO_MAP = [
   { match: /madrasapattinam/i, logoUrl: '/brands/brand-madrasapattinam-bakery.png' },
+  { match: /phoenix|chord/i, logoUrl: '/brands/brand-chord.png' },
   { match: /janani/i, logoUrl: '/actors/actor-4.webp' },
   { match: /sr home/i, logoUrl: '/brands/brand-sr-home.png' },
   { match: /fasa/i, logoUrl: '/brands/brand-fasa.png' },

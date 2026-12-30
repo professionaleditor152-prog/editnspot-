@@ -326,6 +326,11 @@
   align-items: start;
 }
 
+.ve-skills-showcase--solo {
+  grid-template-columns: 1fr;
+  justify-items: center;
+}
+
 @media (max-width: 860px) {
   .ve-skills-showcase {
     grid-template-columns: 1fr;
@@ -475,6 +480,38 @@
   color: var(--gold-hi);
   font-size: 12px;
   font-weight: 700;
+}
+
+.ve-tab-pill {
+  min-height: 44px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(232, 197, 71, 0.2);
+  background: #141318;
+  color: var(--text, #f4f2ee);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, transform 0.18s ease;
+}
+
+.ve-tab-pill:hover {
+  border-color: rgba(232, 197, 71, 0.55);
+  background: #1b1922;
+  transform: translateY(-1px);
+}
+
+.ve-tab-pill.is-active {
+  background: linear-gradient(135deg, var(--gold-hi, #e8c547), var(--gold, #c9a227));
+  border-color: var(--gold-hi, #e8c547);
+  color: #0a0a0a;
+  font-weight: 700;
+  box-shadow: 0 6px 20px -4px rgba(232, 197, 71, 0.48);
 }
 
 .ve-filter-row {

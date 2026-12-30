@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import BrandWordmark from './BrandWordmark';
 import './OurServices.css';
 
 const SERVICES = [
@@ -42,23 +43,6 @@ const TAGLINE_ITEMS = [
   'PHOTOGRAPHY',
 ];
 
-function GlobeOIcon() {
-  return (
-    <svg
-      className="os-globe-icon"
-      viewBox="0 0 36 36"
-      fill="none"
-      aria-hidden="true"
-    >
-      <circle cx="18" cy="18" r="14.5" stroke="currentColor" strokeWidth="2.4" />
-      <ellipse cx="18" cy="18" rx="7.2" ry="14.5" stroke="currentColor" strokeWidth="1.9" />
-      <line x1="3.5" y1="18" x2="32.5" y2="18" stroke="currentColor" strokeWidth="1.9" />
-      <line x1="6.2" y1="11" x2="29.8" y2="11" stroke="currentColor" strokeWidth="1.6" />
-      <line x1="6.2" y1="25" x2="29.8" y2="25" stroke="currentColor" strokeWidth="1.6" />
-    </svg>
-  );
-}
-
 export default function OurServices({ settings = {} }) {
   const [selectedId, setSelectedId] = useState(SERVICES[2].id);
   const selectedService = SERVICES.find((s) => s.id === selectedId) || SERVICES[2];
@@ -83,18 +67,7 @@ export default function OurServices({ settings = {} }) {
 
       <div className="os-frame">
         <header className="os-header">
-          <div className="os-brand-row">
-            <span className="os-brand-rule" aria-hidden="true" />
-            <p className="os-wordmark" aria-label="EDITNSPOT">
-              <span className="os-wordmark-base">EDITN</span>
-              <span className="os-wordmark-spot">
-                SP
-                <GlobeOIcon />
-                T
-              </span>
-            </p>
-            <span className="os-brand-rule os-brand-rule--right" aria-hidden="true" />
-          </div>
+          <BrandWordmark withRules className="os-brand-lockup" />
 
           <p className="os-tagline">
             {TAGLINE_ITEMS.map((item, idx) => (
