@@ -520,40 +520,53 @@
   }
 
   .os-orb--center-ring {
-    width: 220px;
-    height: 220px;
-    left: -14px;
-    top: 235px;
+    width: 260px;
+    height: 260px;
+    left: 14%;
+    top: 255px;
+    opacity: 0.5;
   }
 
   .os-stage {
-    grid-template-columns: 1fr;
-    gap: 6px;
-    min-height: auto;
-    margin-top: 8px;
+    position: relative;
+    display: block;
+    min-height: 390px;
+    margin-top: 6px;
   }
 
   .os-hand-wrap {
-    justify-content: flex-start;
-    margin: -10px 0 -46px -22px;
-    max-width: 245px;
+    position: absolute;
+    left: -46px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 205px;
+    margin: 0;
+    z-index: 2;
   }
 
   .os-cascade {
-    padding: 8px 4px 12px;
-    gap: 11px;
+    position: relative;
+    z-index: 4;
+    margin-left: auto;
+    width: min(100%, 246px);
+    padding: 12px 4px;
+    gap: 10px;
   }
 
   .os-card-slot {
-    justify-content: center;
-    transform: translate3d(calc(var(--os-offset-x, 0px) * 0.25), 0, 0);
+    justify-content: flex-end;
+    transform: translate3d(calc(var(--os-offset-x, 0px) * 0.12), 0, 0);
   }
 
   .os-card {
-    width: min(100%, 260px);
-    min-height: 70px;
-    padding: 12px 18px;
-    transform: perspective(800px) rotateX(20deg) rotateY(-10deg) rotateZ(-5deg) translate3d(0, 0, 0);
+    width: 100%;
+    min-height: 62px;
+    padding: 10px 14px;
+    transform: perspective(800px) rotateX(18deg) rotateY(-9deg) rotateZ(-5deg) translate3d(0, 0, 0);
+  }
+
+  .os-card-label {
+    font-size: 14.5px;
   }
 
   .os-action-bar {
