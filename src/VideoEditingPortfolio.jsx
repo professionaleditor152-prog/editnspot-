@@ -411,8 +411,13 @@ export default function VideoEditingPortfolio({ onBack, ssrPages = null }) {
   };
 
   const renderHomeContent = () => {
+    const hasExplicitHero = homePageSections.some((s) => s.type === 'hero');
     const hasExplicitServices = homePageSections.some((s) => s.type === 'our_services');
+    const allowHero = snapshot.site_settings?.show_sections?.hero !== false;
     const out = [];
+    if (!hasExplicitHero && allowHero) {
+      out.push(<Hero key="hero-auto" settings={settings} clients={SEED_CLIENTS} />);
+    }
     let inserted = false;
     for (const sec of homePageSections) {
       out.push(renderHomeSection(sec));
@@ -426,7 +431,10 @@ export default function VideoEditingPortfolio({ onBack, ssrPages = null }) {
       }
     }
     if (!hasExplicitServices && !inserted) {
-      out.unshift(
+      const insertAt = !hasExplicitHero && allowHero ? 1 : 0;
+      out.splice(
+        insertAt,
+        0,
         <Suspense key="our-services-auto" fallback={<div className="os-lazy-fallback" aria-hidden="true" />}>
           <OurServices settings={settings} />
         </Suspense>

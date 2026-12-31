@@ -131,12 +131,21 @@ function readLocalStorageSnapshot(): CmsSnapshot | null {
 
 function mergeWithDefaults(partial: Partial<CmsSnapshot>): CmsSnapshot {
   const base = createInitialSnapshot();
-  const baseVideoMap = new Map(base.videos.map((v) => [v.id, v]));
+  const baseVideoMap = new Map<string, VideoRecord>();
+  for (const bv of base.videos) {
+    baseVideoMap.set(bv.id, bv);
+    const uid = toStableUuid(bv.id);
+    if (uid) baseVideoMap.set(uid, bv);
+  }
   const seenVideoIds = new Set<string>();
+  const seenWistiaIds = new Set<string>();
   const mergedVideos = Array.isArray(partial.videos)
     ? [
         ...partial.videos.map((v) => {
           seenVideoIds.add(v.id);
+          if (v.wistia_hashed_id && !v.wistia_hashed_id.startsWith('local_')) {
+            seenWistiaIds.add(v.wistia_hashed_id);
+          }
           const b = baseVideoMap.get(v.id);
           if (
             b &&
@@ -144,17 +153,32 @@ function mergeWithDefaults(partial: Partial<CmsSnapshot>): CmsSnapshot {
             !b.wistia_hashed_id.startsWith('local_') &&
             (!v.wistia_hashed_id || v.wistia_hashed_id.startsWith('local_') || v.wistia_hashed_id.startsWith('demo_'))
           ) {
+            seenWistiaIds.add(b.wistia_hashed_id);
             return { ...v, wistia_hashed_id: b.wistia_hashed_id, thumbnail_url: v.thumbnail_url || b.thumbnail_url };
           }
           return v;
         }),
-        ...base.videos.filter((bv) => !seenVideoIds.has(bv.id)),
+        ...base.videos.filter(
+          (bv) =>
+            !seenVideoIds.has(bv.id) &&
+            !seenVideoIds.has(toStableUuid(bv.id) || '') &&
+            !(bv.wistia_hashed_id && seenWistiaIds.has(bv.wistia_hashed_id))
+        ),
       ]
     : base.videos;
   const mergedTestimonials = Array.isArray(partial.testimonials)
     ? [
         ...partial.testimonials,
-        ...base.testimonials.filter((bt) => !partial.testimonials!.some((pt) => pt.id === bt.id)),
+        ...base.testimonials.filter((bt) => {
+          const btUuid = toStableUuid(bt.id);
+          return !partial.testimonials!.some(
+            (pt) =>
+              pt.id === bt.id ||
+              (btUuid && pt.id === btUuid) ||
+              (bt.client_name &&
+                pt.client_name?.trim().toLowerCase() === bt.client_name.trim().toLowerCase())
+          );
+        }),
       ]
     : base.testimonials;
   const mergedStats = Array.isArray(partial.stats)
@@ -185,12 +209,42 @@ function mergeWithDefaults(partial: Partial<CmsSnapshot>): CmsSnapshot {
       })
     : base.stats;
 
+  const resolvedPages = Array.isArray(partial.pages) && partial.pages.length ? partial.pages : base.pages;
+  const homePage = resolvedPages.find((p) => p.slug === 'home');
+  const heroAllowed = partial.site_settings?.show_sections?.hero !== false;
+  let mergedSections = Array.isArray(partial.sections) && partial.sections.length ? partial.sections : base.sections;
+  if (homePage && heroAllowed) {
+    const hasHomeHero = mergedSections.some(
+      (s) => (s.page_id === homePage.id || s.page_id === 'page-home') && s.type === 'hero'
+    );
+    if (!hasHomeHero) {
+      mergedSections = [
+        {
+          id: 'sec-home-hero',
+          page_id: homePage.id,
+          type: 'hero',
+          eyebrow: '',
+          title: '',
+          subtitle: '',
+          content: {},
+          image_url: '',
+          video_id: null,
+          visible: true,
+          sort_order: 0,
+        },
+        ...mergedSections,
+      ];
+    }
+  }
+
   return {
     ...base,
     ...partial,
     videos: mergedVideos,
     testimonials: mergedTestimonials,
     stats: mergedStats,
+    pages: resolvedPages,
+    sections: mergedSections,
     site_settings: {
       ...base.site_settings,
       ...(partial.site_settings || {}),
