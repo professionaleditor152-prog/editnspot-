@@ -1,6 +1,6 @@
 ﻿'use client';
 
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { loadWistiaPlayerScript, prefetchWistiaMedia } from '@cms/wistiaLoader';
 
 import './CircularCarousel.css';
@@ -118,7 +118,7 @@ const PRESETS = {
 };
 
 const INTRO_LENGTH = { assemble: 1500, rise: 1400, spin: 1800, none: 0 };
-const TILES = 8;
+const TILES = 4;
 const OVERLAP = 2.5;
 const DRAG_THRESHOLD = 5;
 const SPRING = 118;
@@ -208,6 +208,173 @@ function resolveInlineEmbedUrl(url) {
   return null;
 }
 
+const CarouselCardsRing = memo(function CarouselCardsRing({
+  list,
+  tiles,
+  layout,
+  axis,
+  along,
+  cardW,
+  cardH,
+  count,
+  leaving,
+  inlinePlay,
+  playingIndex,
+  setPlayingIndex,
+  cardRefs,
+  shadeRefs,
+}) {
+  const renderTile = (item, tile, back, index) => {
+    const strip = back ? tile.total - 1 - tile.index : tile.index;
+    const first = strip === 0;
+    const last = strip === tile.total - 1;
+    const r = 'var(--cc-radius)';
+    const frameRadius =
+      axis === 'x'
+        ? `${first ? r : 0} ${first ? r : 0} ${last ? r : 0} ${last ? r : 0}`
+        : `${first ? r : 0} ${last ? r : 0} ${last ? r : 0} ${first ? r : 0}`;
+    const offset = back ? along - tile.end : tile.start;
+    const size = tile.size;
+    const box =
+      axis === 'x'
+        ? { left: -cardW / 2, top: -size / 2, width: cardW, height: size }
+        : { left: -size / 2, top: -cardH / 2, width: size, height: cardH };
+    const photoStyle =
+      axis === 'x'
+        ? { left: 0, top: -offset, width: cardW, height: cardH }
+        : { left: -offset, top: 0, width: cardW, height: cardH };
+    const flip = axis === 'x' ? ' rotateX(180deg)' : ' rotateY(180deg)';
+    const gone = !back ? leaving?.items[index] : null;
+    return (
+      <div
+        key={`${back ? 'b' : 'f'}${tile.index}`}
+        className="circular-carousel__tile"
+        style={{ ...box, transform: tile.move + (back ? flip : '') }}
+        aria-hidden="true"
+      >
+        <div
+          className="circular-carousel__frame"
+          style={{ height: axis === 'x' ? size : cardH, borderRadius: frameRadius }}
+        >
+          {!back && (
+            <img
+              className="circular-carousel__photo"
+              src={item.src}
+              alt=""
+              draggable={false}
+              decoding="async"
+              style={photoStyle}
+            />
+          )}
+          {gone && (
+            <img
+              key={`leaving-${leaving.id}`}
+              className="circular-carousel__photo circular-carousel__photo--leaving"
+              src={gone.src}
+              alt=""
+              draggable={false}
+              decoding="async"
+              style={{ ...photoStyle, animationDelay: `${Math.round(leaving.delays[index])}ms` }}
+            />
+          )}
+          {back && <div className="circular-carousel__inner" />}
+          <div
+            ref={(el) => {
+              if (!shadeRefs.current[index]) shadeRefs.current[index] = [];
+              shadeRefs.current[index][back ? tile.total + tile.index : tile.index] = el;
+            }}
+            className="circular-carousel__shade"
+          />
+        </div>
+      </div>
+    );
+  };
+
+  return (
+    <>
+      {list.map((item, index) => (
+        <div
+          key={index}
+          ref={(element) => {
+            cardRefs.current[index] = element;
+          }}
+          className="circular-carousel__card"
+          data-cc-index={index}
+          onPointerEnter={() => {
+            const wid = getWistiaId(item);
+            if (wid) prefetchWistiaMedia(wid);
+          }}
+          onTouchStart={() => {
+            const wid = getWistiaId(item);
+            if (wid) prefetchWistiaMedia(wid);
+          }}
+          role="group"
+          aria-roledescription="slide"
+          aria-label={`${item.title || item.alt || `Image ${index + 1}`}, ${index + 1} of ${count}`}
+        >
+          {tiles.map((tile) => renderTile(item, tile, false, index))}
+          {layout.backfaces && tiles.map((tile) => renderTile(item, tile, true, index))}
+          {inlinePlay && (getWistiaId(item) || item.url) && playingIndex !== index && (
+            <span className="circular-carousel__play-badge" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="7,4 20,12 7,20" />
+              </svg>
+            </span>
+          )}
+          {inlinePlay && playingIndex === index && (getWistiaId(item) || item.url) && (() => {
+            const wistiaId = getWistiaId(item);
+            const embedUrl = !wistiaId ? resolveInlineEmbedUrl(item.url) : null;
+            return (
+              <div
+                className="circular-carousel__player"
+                style={{
+                  left: -cardW / 2,
+                  top: -cardH / 2,
+                  width: cardW,
+                  height: cardH,
+                  backgroundColor: DEFAULT_PLAYER_BG,
+                }}
+              >
+                {wistiaId ? (
+                  <wistia-player
+                    media-id={wistiaId}
+                    aspect="0.5625"
+                    player-color="#E8C547"
+                    autoplay="true"
+                    play-bar-control="true"
+                    volume-control="true"
+                    fullscreen-control="true"
+                    className="circular-carousel__media"
+                    style={{ width: '100%', height: '100%', display: 'block' }}
+                  />
+                ) : embedUrl ? (
+                  <iframe
+                    src={embedUrl}
+                    title={item.title || 'Testimonial video'}
+                    allow="autoplay; fullscreen; picture-in-picture"
+                    allowFullScreen
+                    className="circular-carousel__media"
+                  />
+                ) : (
+                  <video
+                    src={item.url}
+                    poster={item.posterUrl || item.src}
+                    autoPlay
+                    controls
+                    playsInline
+                    className="circular-carousel__media"
+                    onEnded={() => setPlayingIndex(null)}
+                  />
+                )}
+              </div>
+            );
+          })()}
+        </div>
+      ))}
+    </>
+  );
+});
+
 const CircularCarousel = ({
   items = DEFAULT_ITEMS,
   preset = 'cylinder',
@@ -290,6 +457,9 @@ const CircularCarousel = ({
   const cameraRef = useRef(null);
   const ringRef = useRef(null);
   const cardRefs = useRef([]);
+  const shadeRefs = useRef([]);
+  const lastFadeRef = useRef([]);
+  const layoutCacheRef = useRef({ r: -1, intro: false, count: 0 });
   const wakeRef = useRef(() => {});
   const measureRef = useRef(() => {});
   const activeRef = useRef(0);
@@ -602,29 +772,54 @@ const CircularCarousel = ({
         ring.style.transform = `rotateY(${angle}deg)`;
       }
 
+      const introActive = Boolean(state.intro);
+      const cache = layoutCacheRef.current;
+      const needCardTransforms =
+        introActive ||
+        cache.intro ||
+        s.layout.billboard ||
+        cache.count !== s.count ||
+        Math.abs(R - cache.r) > 0.05;
+      if (needCardTransforms) {
+        cache.r = R;
+        cache.intro = introActive;
+        cache.count = s.count;
+      }
+
       for (let index = 0; index < s.count; index++) {
         const card = cardRefs.current[index];
         if (!card) continue;
         const base = index * s.step;
-        const mod = introCard(elapsed, base);
-        const r = R * mod.radius;
-        let transform;
-        if (s.axis === 'x') {
-          transform = `rotateX(${-base}deg) translateZ(${r}px)`;
-        } else if (s.layout.inward) {
-          transform = `rotateY(${base}deg) translateZ(${-r}px)`;
-        } else {
-          transform = `rotateY(${base}deg) translateZ(${r}px)`;
-          if (s.layout.billboard) transform += ` rotateY(${-(base + angle)}deg)`;
+        if (needCardTransforms) {
+          const mod = introCard(elapsed, base);
+          const r = R * mod.radius;
+          let transform;
+          if (s.axis === 'x') {
+            transform = `rotateX(${-base}deg) translateZ(${r}px)`;
+          } else if (s.layout.inward) {
+            transform = `rotateY(${base}deg) translateZ(${-r}px)`;
+          } else {
+            transform = `rotateY(${base}deg) translateZ(${r}px)`;
+            if (s.layout.billboard) transform += ` rotateY(${-(base + angle)}deg)`;
+          }
+          if (mod.lift) transform += s.axis === 'x' ? ` translateX(${mod.lift}px)` : ` translateY(${mod.lift}px)`;
+          card.style.transform = transform;
         }
-        if (mod.lift) transform += s.axis === 'x' ? ` translateX(${mod.lift}px)` : ` translateY(${mod.lift}px)`;
-        card.style.transform = transform;
 
         const world = wrap(base + angle);
         const facing = Math.cos(world * TO_RAD);
         if (s.layout.inward) card.style.visibility = Math.abs(world) > 86 ? 'hidden' : '';
-        const fade = s.depthFade * Math.pow((1 - facing) / 2, 1.25);
-        card.style.setProperty('--cc-depth', fade.toFixed(3));
+        const fade = Math.round(s.depthFade * Math.pow((1 - facing) / 2, 1.25) * 50) / 50;
+        if (lastFadeRef.current[index] !== fade) {
+          lastFadeRef.current[index] = fade;
+          const shades = shadeRefs.current[index];
+          if (shades) {
+            const fadeStr = fade.toFixed(2);
+            for (let j = 0; j < shades.length; j++) {
+              if (shades[j]) shades[j].style.opacity = fadeStr;
+            }
+          }
+        }
       }
 
       const index = ((Math.round(-state.angle / s.step) % s.count) + s.count) % s.count || 0;
@@ -712,13 +907,11 @@ const CircularCarousel = ({
   }, []);
 
   useLayoutEffect(() => {
+    layoutCacheRef.current.r = -1;
+    lastFadeRef.current = [];
     measureRef.current();
     wakeRef.current();
-  }, [radius, cardW, cardH, tiltValue, perspective, preset, captions, count]);
-
-  useEffect(() => {
-    wakeRef.current();
-  });
+  }, [radius, cardW, cardH, tiltValue, perspective, preset, captions, count, tiles]);
 
   const focusIndex = useCallback(index => {
     const state = stateRef.current;
@@ -876,64 +1069,6 @@ const CircularCarousel = ({
   const current = list[active] || list[0];
   const label = current ? current.title || current.alt || `Image ${active + 1}` : '';
 
-  const renderTile = (item, tile, back, index) => {
-    const strip = back ? tile.total - 1 - tile.index : tile.index;
-    const first = strip === 0;
-    const last = strip === tile.total - 1;
-    const r = 'var(--cc-radius)';
-    const frameRadius =
-      axis === 'x'
-        ? `${first ? r : 0} ${first ? r : 0} ${last ? r : 0} ${last ? r : 0}`
-        : `${first ? r : 0} ${last ? r : 0} ${last ? r : 0} ${first ? r : 0}`;
-    const offset = back ? along - tile.end : tile.start;
-    const size = tile.size;
-    const box =
-      axis === 'x'
-        ? { left: -cardW / 2, top: -size / 2, width: cardW, height: size }
-        : { left: -size / 2, top: -cardH / 2, width: size, height: cardH };
-    const photoStyle =
-      axis === 'x'
-        ? { left: 0, top: -offset, width: cardW, height: cardH }
-        : { left: -offset, top: 0, width: cardW, height: cardH };
-    const flip = axis === 'x' ? ' rotateX(180deg)' : ' rotateY(180deg)';
-    const gone = leaving?.items[index];
-    return (
-      <div
-        key={`${back ? 'b' : 'f'}${tile.index}`}
-        className="circular-carousel__tile"
-        style={{ ...box, transform: tile.move + (back ? flip : '') }}
-        aria-hidden="true"
-      >
-        <div
-          className="circular-carousel__frame"
-          style={{ height: axis === 'x' ? size : cardH, borderRadius: frameRadius }}
-        >
-          <img
-            className="circular-carousel__photo"
-            src={item.src}
-            alt=""
-            draggable={false}
-            decoding="async"
-            style={photoStyle}
-          />
-          {gone && (
-            <img
-              key={`leaving-${leaving.id}`}
-              className="circular-carousel__photo circular-carousel__photo--leaving"
-              src={gone.src}
-              alt=""
-              draggable={false}
-              decoding="async"
-              style={{ ...photoStyle, animationDelay: `${Math.round(leaving.delays[index])}ms` }}
-            />
-          )}
-          {back && <div className="circular-carousel__inner" />}
-          <div className="circular-carousel__shade" />
-        </div>
-      </div>
-    );
-  };
-
   return (
     <div
       ref={rootRef}
@@ -966,85 +1101,22 @@ const CircularCarousel = ({
         <div ref={stageRef} className="circular-carousel__stage">
           <div ref={cameraRef} className="circular-carousel__camera">
             <div ref={ringRef} className="circular-carousel__ring">
-              {list.map((item, index) => (
-                <div
-                  key={index}
-                  ref={element => {
-                    cardRefs.current[index] = element;
-                  }}
-                  className="circular-carousel__card"
-                  data-cc-index={index}
-                  onPointerEnter={() => {
-                    const wid = getWistiaId(item);
-                    if (wid) prefetchWistiaMedia(wid);
-                  }}
-                  onTouchStart={() => {
-                    const wid = getWistiaId(item);
-                    if (wid) prefetchWistiaMedia(wid);
-                  }}
-                  role="group"
-                  aria-roledescription="slide"
-                  aria-label={`${item.title || item.alt || `Image ${index + 1}`}, ${index + 1} of ${count}`}
-                >
-                  {tiles.map(tile => renderTile(item, tile, false, index))}
-                  {layout.backfaces && tiles.map(tile => renderTile(item, tile, true, index))}
-                  {inlinePlay && (getWistiaId(item) || item.url) && playingIndex !== index && (
-                    <span className="circular-carousel__play-badge" aria-hidden="true">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                        <polygon points="7,4 20,12 7,20" />
-                      </svg>
-                    </span>
-                  )}
-                  {inlinePlay && playingIndex === index && (getWistiaId(item) || item.url) && (() => {
-                    const wistiaId = getWistiaId(item);
-                    const embedUrl = !wistiaId ? resolveInlineEmbedUrl(item.url) : null;
-                    return (
-                      <div
-                        className="circular-carousel__player"
-                        style={{
-                          left: -cardW / 2,
-                          top: -cardH / 2,
-                          width: cardW,
-                          height: cardH,
-                          backgroundColor: DEFAULT_PLAYER_BG,
-                        }}
-                      >
-                        {wistiaId ? (
-                          <wistia-player
-                            media-id={wistiaId}
-                            aspect="0.5625"
-                            player-color="#E8C547"
-                            autoplay="true"
-                            play-bar-control="true"
-                            volume-control="true"
-                            fullscreen-control="true"
-                            className="circular-carousel__media"
-                            style={{ width: '100%', height: '100%', display: 'block' }}
-                          />
-                        ) : embedUrl ? (
-                          <iframe
-                            src={embedUrl}
-                            title={item.title || 'Testimonial video'}
-                            allow="autoplay; fullscreen; picture-in-picture"
-                            allowFullScreen
-                            className="circular-carousel__media"
-                          />
-                        ) : (
-                          <video
-                            src={item.url}
-                            poster={item.posterUrl || item.src}
-                            autoPlay
-                            controls
-                            playsInline
-                            className="circular-carousel__media"
-                            onEnded={() => setPlayingIndex(null)}
-                          />
-                        )}
-                      </div>
-                    );
-                  })()}
-                </div>
-              ))}
+              <CarouselCardsRing
+                list={list}
+                tiles={tiles}
+                layout={layout}
+                axis={axis}
+                along={along}
+                cardW={cardW}
+                cardH={cardH}
+                count={count}
+                leaving={leaving}
+                inlinePlay={inlinePlay}
+                playingIndex={playingIndex}
+                setPlayingIndex={setPlayingIndex}
+                cardRefs={cardRefs}
+                shadeRefs={shadeRefs}
+              />
             </div>
           </div>
         </div>

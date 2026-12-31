@@ -1,6 +1,6 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
-const MAX_SCREEN_WIDTH_BUFFER = 4840;
+const MIN_BUFFER_WIDTH = 1000;
 
 function getInitials(name) {
   return String(name || 'B')
@@ -121,7 +121,7 @@ export default function Logo3DCarousel({
 
   const baseItemHeight = itemHeight / maxScale;
   const containerHeight = Math.round(itemHeight + 18);
-  const canvasPaddingY = Math.ceil(maxBlur) * 4 + 8;
+  const canvasPaddingY = 6;
   const extendedCanvasHeight = containerHeight + canvasPaddingY * 2;
 
   const propsRef = useRef({
@@ -297,9 +297,10 @@ export default function Logo3DCarousel({
     if (!bitmaps.length) return { renderCount: 0, widths: [] };
     const wList = bitmaps.map((b) => b.width || baseItemHeight);
     const setWidth = wList.reduce((sum, w) => sum + w + gap, 0);
-    const setsNeeded = Math.max(2, Math.ceil(MAX_SCREEN_WIDTH_BUFFER / Math.max(setWidth, 1)));
+    const targetSpan = Math.max(containerWidth * 2.2, MIN_BUFFER_WIDTH);
+    const setsNeeded = Math.max(2, Math.ceil(targetSpan / Math.max(setWidth, 1)));
     return { renderCount: setsNeeded * bitmaps.length, widths: wList };
-  }, [bitmaps, baseItemHeight, gap]);
+  }, [bitmaps, baseItemHeight, gap, containerWidth]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -308,7 +309,7 @@ export default function Logo3DCarousel({
       return undefined;
     }
 
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d', { alpha: true, desynchronized: true });
     if (!ctx) return undefined;
 
     const reducedMotion =
@@ -319,6 +320,7 @@ export default function Logo3DCarousel({
     let animationFrameId = 0;
     let lastTime = performance.now();
     let isVisible = false;
+    let needsInitialPaint = true;
     let currentSpeed =
       propsRef.current.pauseOnHover && isHoveredRef.current ? 0 : propsRef.current.speed;
 
@@ -338,14 +340,14 @@ export default function Logo3DCarousel({
     }
     const minXBound = -maxW * 2;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     canvas.width = Math.max(1, Math.floor(containerWidth * dpr));
     canvas.height = Math.max(1, Math.floor(extendedCanvasHeight * dpr));
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.imageSmoothingEnabled = true;
 
     const renderFrame = (now) => {
-      if (!isVisible && !reducedMotion) {
+      if ((!isVisible || document.hidden) && !reducedMotion) {
         animationFrameId = 0;
         return;
       }
@@ -354,79 +356,96 @@ export default function Logo3DCarousel({
       const scaleConstant = (p.maxScale - p.minScale) / 2;
       const avgScale = p.minScale + scaleConstant;
       const scaleRange = Math.max(p.maxScale - p.minScale, 0.001);
-      const blurEndRadius = screenCenter * (p.blurEnd / 100);
       const dirMultiplier = p.direction === 'right' ? -1 : 1;
 
       const delta = now - lastTime;
       lastTime = now;
       const dt = Math.min(delta / 1000, 0.05);
 
+      let moved = needsInitialPaint || isDraggingRef.current;
       if (!reducedMotion) {
         const targetSpeed =
           (p.pauseOnHover && isHoveredRef.current) || isDraggingRef.current ? 0 : p.speed;
-        currentSpeed += (targetSpeed - currentSpeed) * p.easingResponsiveness * dt;
-        globalOffsetRef.current += currentSpeed * dt * dirMultiplier;
+        const speedDiff = targetSpeed - currentSpeed;
+        if (Math.abs(speedDiff) > 0.02) {
+          currentSpeed += speedDiff * Math.min(1, p.easingResponsiveness * dt);
+          moved = true;
+        } else {
+          currentSpeed = targetSpeed;
+        }
+        if (Math.abs(currentSpeed) > 0.01) {
+          globalOffsetRef.current += currentSpeed * dt * dirMultiplier;
+          moved = true;
+        }
       }
 
-      const currentOffset = globalOffsetRef.current;
-      ctx.clearRect(0, 0, containerWidth, extendedCanvasHeight);
+      if (moved) {
+        needsInitialPaint = false;
+        const currentOffset = globalOffsetRef.current;
+        ctx.clearRect(0, 0, containerWidth, extendedCanvasHeight);
 
-      for (let i = 0; i < renderCount; i++) {
-        const texIdx = i % bitmaps.length;
-        const item = bitmaps[texIdx];
-        const w = widths[texIdx] || baseItemHeight;
-        const baseX = positions[i];
-        let relativeX = (baseX - currentOffset - minXBound) % wrapLength;
-        if (relativeX < 0) relativeX += wrapLength;
+        for (let i = 0; i < renderCount; i++) {
+          const texIdx = i % bitmaps.length;
+          const item = bitmaps[texIdx];
+          const w = widths[texIdx] || baseItemHeight;
+          const baseX = positions[i];
+          let relativeX = (baseX - currentOffset - minXBound) % wrapLength;
+          if (relativeX < 0) relativeX += wrapLength;
 
-        const currentX = relativeX + minXBound;
-        const unwarpedCenter = currentX + w / 2;
-        const distanceFromCenter = unwarpedCenter - screenCenter;
+          const currentX = relativeX + minXBound;
+          const unwarpedCenter = currentX + w / 2;
+          const distanceFromCenter = unwarpedCenter - screenCenter;
 
-        const { warpedX, finalScale } = calculateMagnification(
-          distanceFromCenter,
-          screenCenter,
-          avgScale,
-          scaleConstant,
-          piDivCenter,
-          centerDivPi,
-          p.minScale
-        );
+          const { warpedX, finalScale } = calculateMagnification(
+            distanceFromCenter,
+            screenCenter,
+            avgScale,
+            scaleConstant,
+            piDivCenter,
+            centerDivPi,
+            p.minScale
+          );
 
-        const finalX = screenCenter + warpedX - w / 2;
-        if (finalX + w * finalScale < -48 || finalX - w * finalScale > containerWidth + 48) {
-          continue;
-        }
-        const absDist = Math.abs(distanceFromCenter);
-
-        let exactBlurAmount = 0;
-        if (p.maxBlur > 0) {
-          if (blurEndRadius <= 0 || absDist >= blurEndRadius) {
-            exactBlurAmount = p.maxBlur;
-          } else {
-            const blurProgress = absDist / blurEndRadius;
-            const smoothProgress = blurProgress * blurProgress * (3 - 2 * blurProgress);
-            exactBlurAmount = smoothProgress * p.maxBlur;
+          const dw = w * finalScale;
+          const finalX = screenCenter + warpedX - w / 2;
+          if (finalX + dw < -48 || finalX - dw > containerWidth + 48) {
+            continue;
           }
+
+          const dh = baseItemHeight * finalScale;
+          const depthRatio = Math.max(0, Math.min(1, (finalScale - p.minScale) / scaleRange));
+          ctx.globalAlpha = 0.42 + 0.58 * depthRatio;
+          const dx = finalX + w / 2 - dw / 2;
+          const dy = extendedCanvasHeight / 2 - dh / 2;
+          ctx.drawImage(item.source, dx, dy, dw, dh);
         }
-
-        const depthRatio = Math.max(0, Math.min(1, (finalScale - p.minScale) / scaleRange));
-        const opacity = 0.42 + 0.58 * depthRatio;
-        const centerX = finalX + w / 2;
-        const centerY = extendedCanvasHeight / 2;
-
-        ctx.save();
-        ctx.translate(centerX, centerY);
-        ctx.scale(finalScale, finalScale);
-        ctx.globalAlpha = opacity;
-        ctx.drawImage(item.source, -w / 2, -baseItemHeight / 2, w, baseItemHeight);
-        ctx.restore();
+        ctx.globalAlpha = 1;
       }
 
-      if (!reducedMotion && isVisible) {
+      if (!reducedMotion && isVisible && !document.hidden) {
         animationFrameId = requestAnimationFrame(renderFrame);
       } else {
         animationFrameId = 0;
+      }
+    };
+
+    const startLoop = () => {
+      if (!animationFrameId && isVisible && !document.hidden) {
+        lastTime = performance.now();
+        if (!reducedMotion) {
+          animationFrameId = requestAnimationFrame(renderFrame);
+        } else {
+          renderFrame(lastTime);
+        }
+      }
+    };
+
+    const onVisibility = () => {
+      if (document.hidden && animationFrameId) {
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = 0;
+      } else if (!document.hidden && isVisible) {
+        startLoop();
       }
     };
 
@@ -436,12 +455,7 @@ export default function Logo3DCarousel({
             ([entry]) => {
               isVisible = Boolean(entry?.isIntersecting);
               if (isVisible) {
-                lastTime = performance.now();
-                if (!reducedMotion && !animationFrameId) {
-                  animationFrameId = requestAnimationFrame(renderFrame);
-                } else if (reducedMotion) {
-                  renderFrame(performance.now());
-                }
+                startLoop();
               } else if (animationFrameId) {
                 cancelAnimationFrame(animationFrameId);
                 animationFrameId = 0;
@@ -452,6 +466,7 @@ export default function Logo3DCarousel({
         : null;
 
     if (observer) observer.observe(container);
+    document.addEventListener('visibilitychange', onVisibility);
 
     if (reducedMotion) {
       renderFrame(performance.now());
@@ -459,6 +474,7 @@ export default function Logo3DCarousel({
 
     return () => {
       if (observer) observer.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
       if (animationFrameId) cancelAnimationFrame(animationFrameId);
     };
   }, [containerWidth, bitmaps, renderCount, widths, baseItemHeight, extendedCanvasHeight]);

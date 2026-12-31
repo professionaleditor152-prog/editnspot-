@@ -392,10 +392,33 @@
 .ve-logo-3d-carousel {
   width: 100%;
   position: relative;
-  overflow: visible;
+  overflow: hidden;
+  contain: layout style;
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
+}
+
+.ve-logo-3d-carousel::before,
+.ve-logo-3d-carousel::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 15%;
+  max-width: 96px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ve-logo-3d-carousel::before {
+  left: 0;
+  background: linear-gradient(to right, var(--bg, #0a0a0a), transparent);
+}
+
+.ve-logo-3d-carousel::after {
+  right: 0;
+  background: linear-gradient(to left, var(--bg, #0a0a0a), transparent);
 }
 
 .ve-logo-3d-carousel:active {
@@ -408,8 +431,8 @@
   left: 0;
   pointer-events: none;
   display: block;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 15%, #000 85%, transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0%, #000 15%, #000 85%, transparent 100%);
+  will-change: transform;
+  transform: translateZ(0);
 }
 
 .ve-marquee {
